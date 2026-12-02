@@ -13,6 +13,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- **Vietnamese administrative division abbreviations** ([#436](https://github.com/speedyk-005/yasbd-lib/pull/436)): Added common administrative division prefixes (`TP`, `Tp`, `TT`, `Q`, `P`, `H`, `X`, `KP`, `Ấp`, `Khu`, `Tổ`) to `ViRules.INLINE_ONLY_ABBRVS` to prevent false sentence splits before capitalized place names and numbers.
 - **Digit-preceded units matching title abbreviations** ([#435](https://github.com/speedyk-005/yasbd-lib/pull/435)): Excluded digit-preceded tokens (e.g., `5 min.`, `10 sec.`, `30 min.`) from `TITLE_ABBRVS` matching so sentence-ending time units are no longer treated as personal titles.
 - **Spanish era abbreviations sentence boundaries** ([#426](https://github.com/speedyk-005/yasbd-lib/pull/426)): A lowercase `a.`/`d.` directly before `C.` (`a. C.`, `d. C.`, `a.C.`) is no longer read as a sentence end.
 
