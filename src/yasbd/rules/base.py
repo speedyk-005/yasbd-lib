@@ -280,8 +280,8 @@ class Rules:
         # Faster than one big regex
         # https://regex101.com/r/svyCoU/21
         cls.MID_SENTENCE_FINDER_LST = [
-            # Title abbrv or initialisms (e.g., Dr. Paul)
-            re.compile(rf"\b(?i:{cls.TITLE_ABBRVS_PATTERN}){cls.DOTS_PATTERN}"),
+            # Title abbrv/initialisms (Dr. Paul), excluding digit-preceded units (30 min.)
+            re2.compile(rf"(?<!\d\s*)\b(?i:{cls.TITLE_ABBRVS_PATTERN}){cls.DOTS_PATTERN}"),
 
             # Inline abbreviations, except uppercase units after a number (e.g., 0.5 V.).
             re2.compile(
