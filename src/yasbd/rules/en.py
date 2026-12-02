@@ -58,6 +58,10 @@ class EnRules(Rules):
         "hwy", "isl", "jct", "ln", "pen", "pkwy", "pl", "rd",
         "riv", "rt", "rte", "sq", "st", "wy",
     }
+    POST_NOMINAL_STREET_ABBRVS = {
+        "ave", "blv", "blvd", "ct", "expy", "hway", "hwy",
+        "ln", "pkwy", "pl", "rd", "sq", "wy",
+    }
     INLINE_ONLY_ABBRVS = Rules.INLINE_ONLY_ABBRVS | STREET_ABBRVS
 
     # Compatibility alias
@@ -121,10 +125,21 @@ class EnRules(Rules):
             """, re.X),
         ])
 
-        # Street abbrv followed by a common starters
+        # Street abbrv followed by a common starter, or a post-nominal
+        # street abbrv (or ordinal + St.) followed by a title-cased word
         cls.ENDING_STREET_ABBRVS_FINDER = re.compile(rf"""
-            (?:\b(?i:{build_optimized_pattern(cls.STREET_ABBRVS)})\.)
-            (?=\s+(?:{cls.COMMON_STARTERS_PATTERN})\b)
+            (?:
+                \b(?i:{build_optimized_pattern(cls.STREET_ABBRVS)})\.
+                (?=\s+(?:{cls.COMMON_STARTERS_PATTERN})\b)
+                |
+                (?:
+                    (?:\b[A-Z][A-Za-z0-9'-]*|\b\d+(?:st|nd|rd|th)?)\s+
+                    \b(?i:{build_optimized_pattern(cls.POST_NOMINAL_STREET_ABBRVS)})\.
+                    |
+                    \b\d+(?:st|nd|rd|th)\s+(?i:st)\.
+                )
+                (?=\s+[A-Z][a-z]+\b)
+            )
            """, re.X
         )
 
