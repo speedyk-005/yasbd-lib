@@ -112,7 +112,7 @@ testpaths = ["tests", "src/yasbd/utils", "src/yasbd/cli.py"]
 python_files = "test_*.py"
 
 [tool.coverage.run]
-omit = ["*/_template.py", "*/cleaner_stub.py", "*/cli.py"]
+omit = ["*/_template.py", "*/cleaner_stub.py", "*/cli.py", "*_vendor/radicli"]
 
 [tool.ruff]
 target-version = "py310"
