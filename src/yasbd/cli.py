@@ -9,8 +9,6 @@ from contextlib import contextmanager
 from io import TextIOBase
 from typing import Optional
 
-from radicli import Arg, Radicli
-
 from yasbd import (
     BoundaryDetector,
     InvalidInputError,
@@ -19,6 +17,7 @@ from yasbd import (
     __version__,
     get_supported_langs,
 )
+from yasbd._vendor.radicli import Arg, Radicli
 
 cli = Radicli(
     prog="yasbd",

@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- **Vendor `radicli`** ([#429](https://github.com/speedyk-005/yasbd-lib/pull/429)): Bundled `radicli` under `src/yasbd/_vendor/radicli/` (MIT, ExplosionAI GmbH) and dropped the runtime dependency, so `yasbd` CLI no longer needs a resolver hit to install. `cli.py` imports `Arg`/`Radicli` from the vendored package; the vendor tree is excluded from lint via `per-file-ignores`.
+
 ### Fixed
 
 - **Spanish era abbreviations sentence boundaries** ([#426](https://github.com/speedyk-005/yasbd-lib/pull/426)): A lowercase `a.`/`d.` directly before `C.` (`a. C.`, `d. C.`, `a.C.`) is no longer read as a sentence end.
