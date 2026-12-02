@@ -33,9 +33,8 @@ Install the development package with the necessary testing rigs using pip.
 ```bash
 pip install -e ".[dev]"
 
-# Optional: only needed for some components
+# Optional: only needed for the spaCy component
 pip install spacy -U
-pip install langcodes -U
 ```
 
 ## Making Modifications
