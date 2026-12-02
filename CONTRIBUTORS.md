@@ -15,6 +15,7 @@ A massive thank you to the open source community helping make `yasbd` more accur
 | **[@cnaples79](https://github.com/cnaples79)** | Missing comma in set literals fix |
 | **[@CMGeorges](https://github.com/CMGeorges)** | Protect dataset-example source files from output-path collisions; validate overlap percentage and window size in the RAG chunking example |
 | **[@ColumbusLabs](https://github.com/ColumbusLabs)** | Preserve word boundaries across StreamCleaner line breaks |
+| **[@ctdpnh7nhz-alt](https://github.com/ctdpnh7nhz-alt)** | Excluded digit-preceded units from `TITLE_ABBRVS` boundary matcher |
 | **[@ddelrio1986](https://github.com/ddelrio1986)** | Spelling and grammar fixes in docs |
 | **[@DYNOSuprovo](https://github.com/DYNOSuprovo)** | Swahili address + currency and German/Dutch unit abbreviations fix; Amharic quotative construction improvements; sentence modification example |
 | **[@GreedyC](https://github.com/GreedyC)** | Scientific dotted abbreviation fix |
@@ -53,6 +54,6 @@ A massive thank you to the open source community helping make `yasbd` more accur
 | **[@unfinished-summer](https://github.com/unfinished-summer)** | Chinese keyword sentence extraction example; Windows uv lock fix |
 | **[@XEDAB](https://github.com/XEDAB)** | Replaced manual adjacent boundary iteration with `itertools.pairwise` |
 | **[@YuEfSaEDU](https://github.com/YuEfSaEDU)** | Afrikaans/Dutch title `Mev.` abbreviation fix; Marathi and Bengali section markers |
-| **[@zzheng0823-lgtm](https://github.com/zzheng0823-lgtm)** | French numeral-preceding reference abbreviations (issue #432) |
 
 Interested in contributing? See the [**Contributing Guide**](CONTRIBUTING.md) to get started!
+| **[@zzheng0823-lgtm](https://github.com/zzheng0823-lgtm)** | French numeral-preceding reference abbreviations (issue #432) |
