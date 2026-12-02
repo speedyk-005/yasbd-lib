@@ -401,8 +401,13 @@ class Rules:
         """Check if matches form a flattened list, rejecting dense prose."""
         total_chars = len(text)
 
-        # Reject abbreviation-heavy or over-fragmented prose
-        if total_chars >= 45 and (len(sentence_boundaries) / total_chars * 100) > 5:
+        # Relax limit only if all candidates match list markers.
+        if total_chars >= 45:
+            boundary_density = len(sentence_boundaries) / total_chars * 100
+            if boundary_density > 5 and (
+                boundary_density > 7
+                or not sentence_boundaries.issubset(m.end() for m in horiz_matches)
+            ):
                 return False
 
         return (
