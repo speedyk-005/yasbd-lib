@@ -26,6 +26,10 @@ TEST_DATA = [
     "Il a demandé: Êtes-vous prêt?| J'ai répondu oui.",
     "Léa dit : « Bonjour ! Je suis Léa. Et toi ? »",
     'Elle s\'est tournée vers lui, "C\'est magnifique." dit-elle.',
+    # Closing quote + em-dash + lowercase stays attached (fix for #437)
+    "« C'est une vraie découverte ! » — ont dit des collègues de l'académie.",
+    # Closing quote + em-dash + uppercase still splits (fix for #437)
+    "« C'est une vraie découverte ! »| — Ensuite, la discussion a commencé.",
 
     # Ellipsis
     "Le projet était presque terminé... mais nous avons trouvé un problème.",

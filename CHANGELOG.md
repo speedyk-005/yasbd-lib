@@ -13,6 +13,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- **Quote + em-dash lowercase attribution** ([#437](https://github.com/speedyk-005/yasbd-lib/issues/437)): `QUOTE_AND_PAREN_END_FINDER` no longer splits after a closing quote followed by an em-/en-dash and a lowercase dialogue tag (`» — заявили…`, `» — ont dit…`); uppercase after the dash still starts a new sentence.
 - **Spanish era abbreviations sentence boundaries** ([#426](https://github.com/speedyk-005/yasbd-lib/pull/426)): A lowercase `a.`/`d.` directly before `C.` (`a. C.`, `d. C.`, `a.C.`) is no longer read as a sentence end.
 
 ## [1.0.5] - 2026-11-02
