@@ -37,6 +37,7 @@ A massive thank you to the open source community helping make `yasbd` more accur
 | **[@Nagulanvelu](https://github.com/Nagulanvelu)** | Lithuanian number-first section markers fix |
 | **[@NataliaPerez08](https://github.com/NataliaPerez08)** | Deduplicate offsets before sorting in `BoundaryDetector._run_hook()` to keep boundaries unique |
 | **[@nightcityblade](https://github.com/nightcityblade)** | Inline example abbreviation fixes for Hindi, Lithuanian, Malayalam, and Russian |
+| **[@Not-Ethan](https://github.com/Not-Ethan)** | Quoted Unicode ellipsis sentence boundaries and multilingual regression coverage |
 | **[@PGrayCS](https://github.com/PGrayCS)** | Added MIT License to examples directory |
 | **[@raffaelemancuso](https://github.com/raffaelemancuso)** | Windows file handle leak fix in `_output` doctest |
 | **[@Rajesh270712](https://github.com/Rajesh270712)** | Base + English rule contributions |
