@@ -18,6 +18,10 @@ class FrRules(Rules):
         # Publishing / Documents
         "ann", "chap", "coll", "dict", "fasc", "ill", "impr", "introd",
         "ms", "pl", "pref", "suppl", "suiv", "t", "trad",
+
+        # Numerals / references that precede a number
+        "dep", "env", "tél", "bât", "esc", "ét", "appt", "al", "par", "liv",
+        "réf", "éch", "temp",
     }
 
     SECTION_MARKERS = Rules.SECTION_MARKERS | {

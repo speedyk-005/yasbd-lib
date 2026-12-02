@@ -35,6 +35,18 @@ TEST_DATA = [
     "Le projet était presque terminé... mais nous avons trouvé un problème.",
     'Il a dit: "Comment avons-nous pu manquer cela!..."| Puis il s\'en va.',
 
+    # Numerals after abbreviations (fix for #432)
+    "Il attend dep. 14 h.| Le train arrive.",
+    "Environ env. 50000 hab. ici.| Très dynamique.",
+    "Appelez au tél. 01 42 68 55 00.| C'est ouvert.",
+    "Bât. 4, esc. 2, ét. 3, appt. 12.| Sonnez ici.",
+    "Art. 12, al. 2 du code.| C'est clair.",
+    "Voir par. 5 du contrat.| Signez ici.",
+    "Vol. 4, liv. 1 de l'ouvrage.| Tout y est.",
+    "Indiquez la réf. 9842 ici.| Merci.",
+    "Carte à l'éch. 1/50000.| Elle est précise.",
+    "Conserver à temp. 20 °C.| Ne pas congeler.",
+
     # est (fix for #164)
     "Il est...| Ensuite il est parti.",
     "Il est.| Il Etait.| Il sera.",
