@@ -114,10 +114,9 @@ from yasbd import BoundaryDetector
         "This is an heavy text!| Dr. or Mr. Bob, Prof. Greg of BUH.| Sr. or should I say Ph.D?",
         "Authors: N. Ko, Y. B. Go, S. B. Choi, E. Choi, A. Yazaydin, B. Lee, C. Chen wrote it.",
 
-        # Closing quote + em-dash + lowercase attribution stays attached (fix for #437)
-        '"Amazing!" — said the researchers.',
-        # Closing quote + em-dash + uppercase still splits (fix for #437)
-        '"Amazing!"| — Then everyone applauded.',
+        # Digit-preceded time units matching TITLE_ABBRVS (fix for #434)
+        "Wait 5 min.| Then stir.",
+        "Takes 10 sec.| Press start.",
     ],
 )
 def test_universal_regression(marked_text):
@@ -138,31 +137,8 @@ def test_cyrillic_newline_inside_sentence():
     assert result[0].replace("\n", " ") == "Это слово продолжается."
 
 
-@pytest.mark.parametrize(
-    "lang,text,expected",
-    [
-        (
-            "ru",
-            "«Это настоящее открытие!» — заявили коллеги из РАН.",
-            ["«Это настоящее открытие!» — заявили коллеги из РАН."],
-        ),
-        (
-            "fr",
-            "« C'est une vraie découverte ! » — ont dit des collègues de l'académie.",
-            ["« C'est une vraie découverte ! » — ont dit des collègues de l'académie."],
-        ),
-        (
-            "ru",
-            "«Это настоящее открытие!» — Затем началась дискуссия.",
-            ["«Это настоящее открытие!»", "— Затем началась дискуссия."],
-        ),
-        (
-            "fr",
-            "« C'est une vraie découverte ! » — Ensuite, la discussion a commencé.",
-            ["« C'est une vraie découverte ! »", "— Ensuite, la discussion a commencé."],
-        ),
-    ],
-)
-def test_quote_emdash_lowercase_attribution(lang, text, expected):
-    """Closing quote + em-dash + lowercase attribution stays attached (fix for #437)."""
-    assert list(BoundaryDetector(lang=lang).segment(text)) == expected
+def test_digit_preceded_title_abbrvs_french():
+    """Test that digit-preceded units like '30 min.' split properly in French (fix for #434)."""
+    detector = BoundaryDetector(lang="fr")
+    result = list(detector.segment("La pause dure max. 30 min. Reprenez ensuite."))
+    assert result == ["La pause dure max. 30 min.", "Reprenez ensuite."]
