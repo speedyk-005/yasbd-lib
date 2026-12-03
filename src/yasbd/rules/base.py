@@ -224,6 +224,15 @@ class Rules:
         # Handle flattened lists due to messy OCR.
         cls.HORIZONTAL_LIST_FINDER = re2.compile(
             rf"""
+            # Skip bylines like "Authors: A. Smith, B. Jones".
+            ^\s*(?i:authors?):\s+
+            \p{{Lu}}\.\s+\p{{Lu}}\p{{L}}*
+            (?:
+                (?:,\s+|\s+(?:and|&)\s+)
+                \p{{Lu}}\.\s+\p{{Lu}}\p{{L}}*
+            )+
+            (*SKIP)(*F)|
+
             # Must preceded by string start or word boundary
             # while skipping initialisms. The whitespace run is only entered
             # at its first character, or the scan is quadratic.
@@ -401,14 +410,9 @@ class Rules:
         """Check if matches form a flattened list, rejecting dense prose."""
         total_chars = len(text)
 
-        # Relax limit only if all candidates match list markers.
-        if total_chars >= 45:
-            boundary_density = len(sentence_boundaries) / total_chars * 100
-            if boundary_density > 5 and (
-                boundary_density > 7
-                or not sentence_boundaries.issubset(m.end() for m in horiz_matches)
-            ):
-                return False
+        # Reject abbreviation-heavy or over-fragmented prose
+        if total_chars >= 45 and (len(sentence_boundaries) / total_chars * 100) > 7:
+            return False
 
         return (
             len(horiz_matches) >= 2
