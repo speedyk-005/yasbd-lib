@@ -8,6 +8,7 @@ A massive thank you to the open source community helping make `yasbd` more accur
 | **[@AK-Lmn](https://github.com/AK-Lmn)** | Spanish `párrf.` and `párr.` reference abbreviations |
 | **[@AshSgDe29071999](https://github.com/AshSgDe29071999)** | Combined same-module imports in `__init__.py`; named cleaning-pipeline helpers for testability |
 | **[@be-student](https://github.com/be-student)** | Burmese double-comma boundaries; shared numeric-context tel/fax and Portuguese aprox abbreviation fixes |
+| **[@Beehtrix](https://github.com/Beehtrix)** | Quote + em-dash lowercase attribution boundaries |
 | **[@bfs2021](https://github.com/bfs2021)** | Linear-time scanning of long whitespace, bracket and dot runs in `BoundaryDetector` |
 | **[@brunnojob](https://github.com/brunnojob)** | Sentence-by-sentence reading-time example with configurable pace; structured paragraph and sentence index example; Bengali era abbreviation boundaries |
 | **[@blackmore-technology-group](https://github.com/blackmore-technology-group)** | Backtick and doubled-apostrophe sentence-boundary detection |
@@ -15,6 +16,7 @@ A massive thank you to the open source community helping make `yasbd` more accur
 | **[@cnaples79](https://github.com/cnaples79)** | Missing comma in set literals fix |
 | **[@CMGeorges](https://github.com/CMGeorges)** | Protect dataset-example source files from output-path collisions; validate overlap percentage and window size in the RAG chunking example |
 | **[@ColumbusLabs](https://github.com/ColumbusLabs)** | Preserve word boundaries across StreamCleaner line breaks |
+| **[@ctdpnh7nhz-alt](https://github.com/ctdpnh7nhz-alt)** | Excluded digit-preceded units from `TITLE_ABBRVS` boundary matcher; added Vietnamese administrative division prefixes to `ViRules.INLINE_ONLY_ABBRVS` |
 | **[@ddelrio1986](https://github.com/ddelrio1986)** | Spelling and grammar fixes in docs |
 | **[@DYNOSuprovo](https://github.com/DYNOSuprovo)** | Swahili address + currency and German/Dutch unit abbreviations fix; Amharic quotative construction improvements; sentence modification example |
 | **[@GreedyC](https://github.com/GreedyC)** | Scientific dotted abbreviation fix |
@@ -54,5 +56,6 @@ A massive thank you to the open source community helping make `yasbd` more accur
 | **[@unfinished-summer](https://github.com/unfinished-summer)** | Chinese keyword sentence extraction example; Windows uv lock fix |
 | **[@XEDAB](https://github.com/XEDAB)** | Replaced manual adjacent boundary iteration with `itertools.pairwise` |
 | **[@YuEfSaEDU](https://github.com/YuEfSaEDU)** | Afrikaans/Dutch title `Mev.` abbreviation fix; Marathi and Bengali section markers |
+| **[@zzheng0823-lgtm](https://github.com/zzheng0823-lgtm)** | French numeral-preceding reference abbreviations (issue #432) |
 
 Interested in contributing? See the [**Contributing Guide**](CONTRIBUTING.md) to get started!

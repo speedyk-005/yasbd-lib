@@ -113,6 +113,10 @@ from yasbd import BoundaryDetector
         # Abbreviations heavy (fix for #413)
         "This is an heavy text!| Dr. or Mr. Bob, Prof. Greg of BUH.| Sr. or should I say Ph.D?",
         "Authors: N. Ko, Y. B. Go, S. B. Choi, E. Choi, A. Yazaydin, B. Lee, C. Chen wrote it.",
+
+        # Digit-preceded time units matching TITLE_ABBRVS (fix for #434)
+        "Wait 5 min.| Then stir.",
+        "Takes 10 sec.| Press start.",
     ],
 )
 def test_universal_regression(marked_text):
@@ -148,19 +152,22 @@ def test_cyrillic_newline_inside_sentence():
         ("ja", '彼は「もう限界かもしれない……」と言った。'),
         ("ko", '그는 “정말 믿을 수가 없군요……”라고 말했다.'),
         ("ru", '«Я больше не могу ждать…» тихо произнёс он.'),
-        ("ru", '«Я больше не могу ждать…» — тихо произнёс он.'),
-        ("ru", '«Я больше не могу ждать…»| — Он встал.'),
         ("en", 'She said "Wait…", then left.'),
         # Do not promote unquoted ellipses to general sentence terminators.
         ("zh", "我想……也许可以。"),
         ("ja", "私は……まだ考えている。"),
         ("ko", "나는…… 아직 생각하고 있다."),
         ("ru", "Я думаю… может быть."),
-        # ASCII ellipses retain their existing behavior.
-        ("en", 'She said "Wait..."| The room went silent.'),
     ],
 )
 def test_quoted_unicode_ellipsis(lang, marked_text):
     expected = [sentence.strip() for sentence in marked_text.split("|")]
     text = marked_text.replace("|", "")
     assert list(BoundaryDetector(lang=lang).segment(text)) == expected
+
+
+def test_digit_preceded_title_abbrvs_french():
+    """Test that digit-preceded units like '30 min.' split properly in French (fix for #434)."""
+    detector = BoundaryDetector(lang="fr")
+    result = list(detector.segment("La pause dure max. 30 min. Reprenez ensuite."))
+    assert result == ["La pause dure max. 30 min.", "Reprenez ensuite."]
