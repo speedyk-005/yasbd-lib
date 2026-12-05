@@ -13,6 +13,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- **English post-nominal street abbreviation sentence boundaries** ([#442](https://github.com/speedyk-005/yasbd-lib/pull/442)): Detect sentence boundaries after post-nominal street abbreviations while preserving pre-nominal cases and directional suffixes.
 - **Sentence boundaries after quoted Unicode ellipses** ([#440](https://github.com/speedyk-005/yasbd-lib/pull/440)): Recognize `…` before closing quotes or parentheses as a sentence boundary while preserving reporting-word and lowercase continuations.
 - **Vietnamese administrative division abbreviations** ([#436](https://github.com/speedyk-005/yasbd-lib/pull/436)): Added common administrative division prefixes (`TP`, `Tp`, `TT`, `Q`, `P`, `H`, `X`, `KP`, `Ấp`, `Khu`, `Tổ`) to `ViRules.INLINE_ONLY_ABBRVS` to prevent false sentence splits before capitalized place names and numbers.
 - **Quote + em-dash lowercase attribution** ([#439](https://github.com/speedyk-005/yasbd-lib/pull/439)): `QUOTE_AND_PAREN_END_FINDER` no longer splits after a closing quote followed by an em-/en-dash and a lowercase dialogue tag (`» — заявили…`, `» — ont dit…`); uppercase after the dash still starts a new sentence.
