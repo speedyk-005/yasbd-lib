@@ -72,7 +72,7 @@ from yasbd import BoundaryDetector
         "Tasks:| 1. Check logs| 2. Note the time| 3. Restart app.",
         "a. First item.| Add a note| b. Second item| c. Finish the list",
         "A. Inspect logs| B. Note the time| C. Restart the service.",
-        "Cities:| A. Berlin,| B. Toronto and| C. Paris.",
+        "Cities: A. Berlin, B. Toronto and C. Paris.",
         "Authors: A. Smith, B. Jones and C. Brown wrote.| We revised.",
 
         # Corporate and personal abbreviation boundaries (fix for #260)

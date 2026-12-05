@@ -224,15 +224,6 @@ class Rules:
         # Handle flattened lists due to messy OCR.
         cls.HORIZONTAL_LIST_FINDER = re2.compile(
             rf"""
-            # Skip bylines like "Authors: A. Smith, B. Jones".
-            ^\s*(?i:authors?):\s+
-            \p{{Lu}}\.\s+\p{{Lu}}\p{{L}}*
-            (?:
-                (?:,\s+|\s+(?:and|&)\s+)
-                \p{{Lu}}\.\s+\p{{Lu}}\p{{L}}*
-            )+
-            (*SKIP)(*F)|
-
             # Must preceded by string start or word boundary
             # while skipping initialisms. The whitespace run is only entered
             # at its first character, or the scan is quadratic.
@@ -409,26 +400,31 @@ class Rules:
     ) -> bool:
         """Check if matches form a flattened list, rejecting dense prose."""
         total_chars = len(text)
+        if total_chars < 10 or len(horiz_matches) < 2:
+            return False
+
+        # List is introduced by a colon
+        # or starts directly at the beginning of the text
+        if not (
+            ":" in text
+            or text[horiz_matches[0].start()] == text.lstrip()[0]
+        ):
+            return False
 
         # Reject abbreviation-heavy or over-fragmented prose
         if total_chars >= 45 and (len(sentence_boundaries) / total_chars * 100) > 7:
             return False
 
-        return (
-            len(horiz_matches) >= 2
-            and (
-                # List is introduced by a colon
-                # or starts directly at the beginning of the text
-                ":" in text
-                or text[horiz_matches[0].start()] == text.lstrip()[0]
-            )
+        # Skip bylines like "Authors: A. Smith, B. Jones".
+        clause_punct = re.search(r"[,،/;&]", text)
+        if clause_punct and clause_punct.start() > horiz_matches[0].start():
+            return False
 
-            # At least one pair of list markers is close enough to belong
-            # to the same flattened list
-            and any(
-                4 < b.start() - a.end() < 40
-                for a, b in pairwise(horiz_matches)
-            )
+        # At least one pair of list markers is close enough to belong
+        # to the same flattened list
+        return any(
+            4 < b.start() - a.end() < 40
+            for a, b in pairwise(horiz_matches)
         )
 
 
