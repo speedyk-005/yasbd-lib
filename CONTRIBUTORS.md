@@ -53,6 +53,7 @@ A massive thank you to the open source community helping make `yasbd` more accur
 | **[@speedyk-005](https://github.com/speedyk-005)** | Maintainer & Creator |
 | **[@sricharanreddycheruku](https://github.com/sricharanreddycheruku)** | Abbreviation (v.s.) and adjacent parenthetical fixes; subtitle sentence alignment, deduplication and revision comparison examples |
 | **[@TEHILLA-O](https://github.com/TEHILLA-O)** | Added `langcodes` and `py3langid` to the `dev` extra so `pytest` runs after one install |
+| **[@Terru03](https://github.com/Terru03)** | Compact horizontal list detection and author-initial regression tests |
 | **[@terminalchai](https://github.com/terminalchai)** | Burmese and Thai reporting words fix |
 | **[@unfinished-summer](https://github.com/unfinished-summer)** | Chinese keyword sentence extraction example; Windows uv lock fix |
 | **[@XEDAB](https://github.com/XEDAB)** | Replaced manual adjacent boundary iteration with `itertools.pairwise` |

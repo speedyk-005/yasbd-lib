@@ -13,6 +13,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- **Compact horizontal lists** ([#444](https://github.com/speedyk-005/yasbd-lib/pull/444)): Improve horizontal list detection with fail-fast character and boundary checks, 7% density limits, and a clean punctuation guard clause for author bylines.
 - **English post-nominal street abbreviation sentence boundaries** ([#442](https://github.com/speedyk-005/yasbd-lib/pull/442)): Detect sentence boundaries after post-nominal street abbreviations while preserving pre-nominal cases and directional suffixes.
 - **Sentence boundaries after quoted Unicode ellipses** ([#440](https://github.com/speedyk-005/yasbd-lib/pull/440)): Recognize `…` before closing quotes or parentheses as a sentence boundary while preserving reporting-word and lowercase continuations.
 - **Vietnamese administrative division abbreviations** ([#436](https://github.com/speedyk-005/yasbd-lib/pull/436)): Added common administrative division prefixes (`TP`, `Tp`, `TT`, `Q`, `P`, `H`, `X`, `KP`, `Ấp`, `Khu`, `Tổ`) to `ViRules.INLINE_ONLY_ABBRVS` to prevent false sentence splits before capitalized place names and numbers.

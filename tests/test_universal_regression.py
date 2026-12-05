@@ -67,6 +67,14 @@ from yasbd import BoundaryDetector
         "α· Πρώτο θέμα| β· Δεύτερο θέμα.",
         "The requirements are simple:| 1.) Python 3.12 environment.| 2. At least 8GB of RAM.",
 
+        # Compact lists and author initials (fix for #443)
+        "a. The first item| b. The second item| c. The third list item",
+        "Tasks:| 1. Check logs| 2. Note the time| 3. Restart app.",
+        "a. First item.| Add a note| b. Second item| c. Finish the list",
+        "A. Inspect logs| B. Note the time| C. Restart the service.",
+        "Cities: A. Berlin, B. Toronto and C. Paris.",
+        "Authors: A. Smith, B. Jones and C. Brown wrote.| We revised.",
+
         # Corporate and personal abbreviation boundaries (fix for #260)
         "Acme Inc. USA is expanding its engineering team this quarter.",
         "Beta Corp. North America leads this hiring initiative.",
