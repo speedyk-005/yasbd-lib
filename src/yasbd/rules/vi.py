@@ -16,6 +16,11 @@ class ViRules(Rules):
         "KTS", "đ/c", "Đ/c", "p.v",
     }
 
+    INLINE_ONLY_ABBRVS = Rules.INLINE_ONLY_ABBRVS | {
+        # Administrative division prefixes
+        "tp", "tx", "tt", "q", "p", "h", "x",
+    }
+
     DOTTED_GEOPOL_ABBRVS = Rules.DOTTED_GEOPOL_ABBRVS | {
         "V.N", "T.G", "T.Ư",
     }

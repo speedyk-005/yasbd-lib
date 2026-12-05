@@ -345,12 +345,15 @@ class Rules:
         cls.QUOTE_AND_PAREN_END_FINDER = re2.compile(
             rf"""
             (?<=
-                {cls.TERMINATORS_PATTERN}   # A terminator
+                (?:{cls.TERMINATORS_PATTERN}|…)   # A terminator or Unicode ellipsis
                 (?:``?|''|'\s|"|\s*[»‘”“\p{{Pf}}\p{{Pe}}]){{1,2}}       # Closing quotes/parens
             )
             (?!  # NOT followed by any continuation markers, punctuation, or space+lowercase
-                \s*[\p{{Po}}\p{{Ll}}\p{{Pe}}\p{{Ps}}]|
-                \s*(?:{_quotative_pattern})
+                \s*(?:
+                    [\p{{Po}}\p{{Ll}}\p{{Pe}}\p{{Ps}}]|
+                    \p{{Pd}}\s*\p{{Ll}}|
+                    (?:{_quotative_pattern})
+                )
             )
             """,
             re2.X,

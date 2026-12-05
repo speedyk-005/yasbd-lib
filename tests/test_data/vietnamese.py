@@ -12,6 +12,7 @@ TEST_DATA = [
     "Xem hình ch. 3 và m. 2.",
     "Vấn đề này được trình bày trong t. 5.",
     "Cần chuẩn bị: bút, vở, v.v. và những thứ khác.",
+    "ThS. Nguyễn Văn An vừa trở về từ TP. Hồ Chí Minh lúc 16h30.| Văn phòng đặt tại P. Bến Nghé, Q. 1, gần TX. Sơn Tây và TT. Sa Pa.",
 
     # Structural headings
     "Chương 1. Mở đầu.| Trong phòng tối và im lặng.",
