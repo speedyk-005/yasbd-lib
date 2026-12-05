@@ -137,6 +137,35 @@ def test_cyrillic_newline_inside_sentence():
     assert result[0].replace("\n", " ") == "Это слово продолжается."
 
 
+@pytest.mark.parametrize(
+    "lang,marked_text",
+    [
+        # Quoted ellipses can end a sentence (fix for #438).
+        ("zh", "王经理问道：“真的吗？太好了……”|会议室里响起了热烈的掌声！"),
+        ("ja", "彼は「もう限界かもしれない……」|部屋の中は静まり返った。"),
+        ("ko", "그는 “정말 믿을 수가 없군요……”| 회의실에 정적이 흘렀다."),
+        ("ru", "Он тихо произнёс: «Я больше не могу ждать…»| В комнате повисла тишина."),
+        ("en", 'She said "Wait…"| The room went silent.'),
+        ("en", 'She wrote ("Wait…")| The room went silent.'),
+        # Reporting words, particles, and lowercase continuations stay attached.
+        ("zh", '“我还不知道……”说着，他低下了头。'),
+        ("ja", '彼は「もう限界かもしれない……」と言った。'),
+        ("ko", '그는 “정말 믿을 수가 없군요……”라고 말했다.'),
+        ("ru", '«Я больше не могу ждать…» тихо произнёс он.'),
+        ("en", 'She said "Wait…", then left.'),
+        # Do not promote unquoted ellipses to general sentence terminators.
+        ("zh", "我想……也许可以。"),
+        ("ja", "私は……まだ考えている。"),
+        ("ko", "나는…… 아직 생각하고 있다."),
+        ("ru", "Я думаю… может быть."),
+    ],
+)
+def test_quoted_unicode_ellipsis(lang, marked_text):
+    expected = [sentence.strip() for sentence in marked_text.split("|")]
+    text = marked_text.replace("|", "")
+    assert list(BoundaryDetector(lang=lang).segment(text)) == expected
+
+
 def test_digit_preceded_title_abbrvs_french():
     """Test that digit-preceded units like '30 min.' split properly in French (fix for #434)."""
     detector = BoundaryDetector(lang="fr")
