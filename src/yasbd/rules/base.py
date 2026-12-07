@@ -317,10 +317,10 @@ class Rules:
                 """, re2.X
             ),
             re.compile(rf"""
-                (?:(?i:
-                    \b{build_optimized_pattern(cls.CORP_ENTITY_ABBRVS)}\.|
-                    {build_optimized_pattern(cls.NAMES_WITH_EXCLAMATION)}[! ！‼]
-                ))
+                \b(?i:
+                    (?:{build_optimized_pattern(cls.CORP_ENTITY_ABBRVS)})\.|
+                    (?:{build_optimized_pattern(cls.NAMES_WITH_EXCLAMATION)})[! ！‼]
+                )
                 (?!\s+(?:{cls.COMMON_STARTERS_PATTERN})\b)
                """, re.X
             ),
@@ -401,7 +401,7 @@ class Rules:
         total_chars = len(text)
         if total_chars < 10 or len(horiz_matches) < 2:
             return False
-
+        
         # List is introduced by a colon
         # or starts directly at the beginning of the text
         if not (
@@ -409,7 +409,7 @@ class Rules:
             or text[horiz_matches[0].start()] == text.lstrip()[0]
         ):
             return False
-
+        
         # Reject abbreviation-heavy or over-fragmented prose
         if total_chars >= 45 and (len(sentence_boundaries) / total_chars * 100) > 7:
             return False
@@ -418,7 +418,7 @@ class Rules:
         clause_punct = re.search(r"[,،/;&]", text)
         if clause_punct and clause_punct.start() > horiz_matches[0].start():
             return False
-
+       
         # At least one pair of list markers is close enough to belong
         # to the same flattened list
         return any(
@@ -434,10 +434,10 @@ class Rules:
     ) -> None:
         """Remove and re-align boundaries around list markers."""
         horiz_matches = list(self.HORIZONTAL_LIST_FINDER.finditer(text))
-
+       
         if self._is_horizontal_list(text, horiz_matches, sentence_boundaries):
             sentence_boundaries.difference_update(m.end() for m in horiz_matches)
-
+            
             # Shift boundaries back (1.\)| => |1.\), a. | => |a. ) to correctly
             # terminate the preceding sentence before flattened horizontal list.
             sentence_boundaries.update(m.start() + 1 for m in horiz_matches if m.start())
@@ -445,7 +445,7 @@ class Rules:
         sentence_boundaries.difference_update(
             m.end() for m in self.VERTICAL_LIST_START_FINDER.finditer(text)
         )
-
+       
     def post_process_boundaries(
         self, sentence_boundaries: set[int], text: str
     ) -> None:
