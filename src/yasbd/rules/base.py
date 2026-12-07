@@ -225,9 +225,8 @@ class Rules:
         cls.HORIZONTAL_LIST_FINDER = re2.compile(
             rf"""
             # Must preceded by string start or word boundary
-            # while skipping initialisms. The whitespace run is only entered
-            # at its first character, or the scan is quadratic.
-            (?:^|(?<![A-Z](?:\.|\w+))(?<!\s)\s+)
+            # while skipping initialisms.
+            (?:^|(?<![A-Z]\.(?:\s+[A-Z][a-z]+)?)(?<!\s)\s+)
             (?:[•◦]\s+)?   # Optional bullet point (e.g., • 9.)
             (?:
                 [-*+]|      #  Markdown style list
