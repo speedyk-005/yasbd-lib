@@ -10,6 +10,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Fixed
 
 - **English sentence boundaries before acronyms** ([#447](https://github.com/speedyk-005/yasbd-lib/pull/447)): Split sentences after street abbreviations before acronyms such as `NASA` while keeping compass directions and unit designators with their addresses.
+- **Inline list markers and proper-noun boundaries** ([#448](https://github.com/speedyk-005/yasbd-lib/pull/448)): Prevent mid-word substring false positives in corporate and exclamation rules while preserving list marker splitting and CJK title handling.
 
 ## [1.0.6] - 2026-12-05
 
