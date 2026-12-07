@@ -62,6 +62,11 @@ class EnRules(Rules):
         "ave", "blv", "blvd", "ct", "expy", "hway", "hwy",
         "ln", "pkwy", "pl", "rd", "sq", "wy",
     }
+    POST_DIRECTIONALS_AND_UNITS = {
+        "NW", "NE", "SW", "SE", "N", "S", "E", "W",
+        "APT", "STE", "FL", "RM", "UNIT", "BLDG", "DEPT", "HNGR",
+        "SPC", "TRLR",
+    }
     INLINE_ONLY_ABBRVS = Rules.INLINE_ONLY_ABBRVS | STREET_ABBRVS
 
     # Compatibility alias
@@ -126,7 +131,8 @@ class EnRules(Rules):
         ])
 
         # Street abbrv followed by a common starter, or a post-nominal
-        # street abbrv (or ordinal + St.) followed by a title-cased word
+        # street abbrv (or ordinal + St.) followed by a title-cased word or acronym.
+        address_suffixes = build_optimized_pattern(cls.POST_DIRECTIONALS_AND_UNITS)
         cls.ENDING_STREET_ABBRVS_FINDER = re.compile(rf"""
             (?:
                 \b(?i:{build_optimized_pattern(cls.STREET_ABBRVS)})\.
@@ -138,7 +144,9 @@ class EnRules(Rules):
                     |
                     \b\d+(?:st|nd|rd|th)\s+(?i:st)\.
                 )
-                (?=\s+[A-Z][a-z]+\b)
+                (?=
+                    \s+(?:[A-Z][a-z]+|(?!(?:{address_suffixes})\b)[A-Z]{{2,}})\b
+                )
             )
            """, re.X
         )
