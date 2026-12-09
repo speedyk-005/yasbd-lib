@@ -225,9 +225,8 @@ class Rules:
         cls.HORIZONTAL_LIST_FINDER = re2.compile(
             rf"""
             # Must preceded by string start or word boundary
-            # while skipping initialisms. The whitespace run is only entered
-            # at its first character, or the scan is quadratic.
-            (?:^|(?<![A-Z](?:\.|\w+))(?<!\s)\s+)
+            # while skipping initialisms.
+            (?:^|(?<![A-Z]\.(?:\s+[A-Z][a-z]+)?)(?<!\s)\s+)
             (?:[•◦]\s+)?   # Optional bullet point (e.g., • 9.)
             (?:
                 [-*+]|      #  Markdown style list
@@ -317,13 +316,16 @@ class Rules:
                 (?!\s+(?:{cls.COMMON_STARTERS_PATTERN})\b)
                 """, re2.X
             ),
-            re.compile(rf"""
-                (?:(?i:
+            re2.compile(rf"""
+                (?i:
                     \b{build_optimized_pattern(cls.CORP_ENTITY_ABBRVS)}\.|
-                    {build_optimized_pattern(cls.NAMES_WITH_EXCLAMATION)}[! ！‼]
-                ))
+                    (?:
+                        (?<!\p{{Latin}})
+                        {build_optimized_pattern(cls.NAMES_WITH_EXCLAMATION)}[! ！‼]
+                    )
+                )
                 (?!\s+(?:{cls.COMMON_STARTERS_PATTERN})\b)
-               """, re.X
+               """, re2.X
             ),
 
             # Structural headings (e.g., "Chapter 1. The Beginning.")

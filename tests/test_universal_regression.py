@@ -7,6 +7,10 @@ from yasbd import BoundaryDetector
 @pytest.mark.parametrize(
     "marked_text",
     [
+        # Collapsed list
+        "a. Alpha| b. Betha| c. Gamma",
+        "A. Alpha B. Betha C. Gamma",
+
         # Ordinary word + period should not be treated as vertical list marker
         "Note.| The file is ready.",
 
