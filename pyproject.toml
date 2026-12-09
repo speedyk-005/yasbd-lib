@@ -1,7 +1,7 @@
 [project]
 name = "yasbd-lib"
 version = "1.0.6"
-description = "A high-accuracy, rule-based Sentence Boundary Detector (SBD) with a drop-in adapter for pysbd, delivering faster and more accurate segmentation."
+description = "​A multilingual, rule-based sentence boundary detector (sentence splitter) with streaming support, custom language packs, and a drop-in pysbd adapter—delivering faster, more accurate segmentation."
 authors = [
   { name = "speedyk_005", email = "speedy40115719@gmail.com" }
 ]
