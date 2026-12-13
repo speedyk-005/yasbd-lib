@@ -109,8 +109,7 @@ Yasbd shines in real-world text processing scenarios where robust sentence bound
 - **📦 CLI Text Processing**: Pipe documents into the command line for one-off batch segmentation.
 
 > [!TIP]
-> Want it in action? Browse [`examples/`](examples/). The example code is [MIT Licensed](examples/LICENSE-MIT) so you can freely copy snippets into your own projects.
-
+> Want it in action? Browse [`examples/`](https://github.com/speedyk-005/yasbd-lib/tree/main/examples). The example code is `MIT Licensed`.
 ---
 
 ## 🌐 Supported Languages ([API](https://github.com/speedyk-005/yasbd-lib/blob/main/API_REFERENCES.md#yasbdrules))
@@ -120,7 +119,7 @@ Yasbd shines in real-world text processing scenarios where robust sentence bound
 > [!NOTE]
 > **v1.x freeze:** The built-in language set is locked for the v1.x series (reached with Armenian; see #132 / #198).
 > New languages are **not** accepted as built-in modules. They should be distributed as external packs.
-> Use [lang packs](#-lang-packs) via `BoundaryDetector(external_lang_packs=[...])` instead. Focus for core
+> Use [lang packs](#-lang-packs-api) via `BoundaryDetector(external_lang_packs=[...])` instead. Focus for core
 > stays on bug fixes, edge cases, and API stabilization. Non-breaking improvements
 > to *existing* language rules are still welcome.
 
@@ -216,7 +215,7 @@ That's it! Blade is armed.
 Prefer building from source? Clone and install manually for full control:
 
 ```bash
-git clone [https://github.com/speedyk-005/yasbd-lib.git](https://github.com/speedyk-005/yasbd-lib.git)
+git clone https://github.com/speedyk-005/yasbd-lib.git
 cd yasbd-lib
 pip install .
 ```
@@ -235,23 +234,28 @@ That's awesome. See [**Contributing Guide**](https://github.com/speedyk-005/yasb
 > [!TIP]
 > Not a Pythonista? Jump straight to the [CLI](#cli-api) section.
 >
-> Looking for the pysbd drop-in replacement? Jump straight to the [Adapter](#adapter) section.
+> Looking for the pysbd drop-in replacement? Jump straight to the [Adapter](#adapter-api) section.
 
 ### Initialization
+
+Basic setup
 
 ```python
 from yasbd.boundary_detector import BoundaryDetector
 # Or from yasbd import BoundaryDetector
 
-# Basic setup
-detector = BoundaryDetector(lang="en")
 
-# With all options (so far.)
+detector = BoundaryDetector(lang="en")
+```
+
+With all options (so far.)
+
+```python
 # fmt: off
 detector = BoundaryDetector(
     # ISO 639 code (e.g., en, fr, es, ...). Required.
     # Use "auto" for automatic detection.
-    # [https://en.wikipedia.org/wiki/List_of_ISO_639_language_codes](https://en.wikipedia.org/wiki/List_of_ISO_639_language_codes)
+    # https://en.wikipedia.org/wiki/List_of_ISO_639_language_codes
     lang="fr",
 
     # Optional external language pack modules to load. Defaults to `None`.
@@ -260,7 +264,7 @@ detector = BoundaryDetector(
     external_lang_packs=["yasbd_auxlang"],
 
     # Don't split inside them. (It won't protect block quotes) Defaults to `True`.
-    # [https://en.wikipedia.org/wiki/Block_quotation](https://en.wikipedia.org/wiki/Block_quotation)
+    # https://en.wikipedia.org/wiki/Block_quotation
     preserve_quote_and_paren=True,
 
     # hook: Optional per-paragraph post-processing callback.
@@ -274,7 +278,7 @@ detector = BoundaryDetector(
 )
 ```
 
-If you want to know more about Lang Packs check the [Lang packs](#-lang-packs) section.
+If you want to know more about Lang Packs check the [Lang packs](#-lang-packs-api) section.
 
 > [!TIP]
 > **Language tag normalization:**
@@ -305,7 +309,7 @@ detector.lang = "es"
 > Requires the `py3langid` package. Install it separately: `pip install py3langid`
 
 ### Core Methods
-The two primary APIs are detect() and segment().
+The two primary APIs are `detect()` and `segment()`.
 
 Both methods accept plain strings, open text streams (TextIOBase), or a StreamCleaner instance. Inputs are processed lazily as a stream of paragraphs, allowing large documents to be handled without loading everything into memory at once.
 
@@ -413,7 +417,7 @@ list(cleaner)
 # ['Hello world. This is messy.']
 ```
 
-"StreamCleaner" implements the iterator protocol and yields cleaned paragraphs one at a time. It can consume plain strings, open text files, and other text streams.
+`StreamCleaner` implements the iterator protocol and yields cleaned paragraphs one at a time. It can consume plain strings, open text files, and other text streams.
 
 ```python
 with open("document.txt", encoding="utf-8") as f:
