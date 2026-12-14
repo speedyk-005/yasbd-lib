@@ -7,9 +7,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- **Explicit LANG in language-pack profiles** ([#453](https://github.com/speedyk-005/yasbd-lib/pull/453)): Allow external language-pack Rules profiles to declare an optional class-level LANG attribute for registration while preserving the existing class-name fallback, validation, duplicate warnings, and override precedence.
+
 ### Deprecated
 
-- **Supported language lists** ([#452](https://github.com/speedyk-005/yasbd-lib/pull/452)) — `get_supported_langs()` now returns a fresh list and warns on the first call. Before its removal in a future major release, switch to the immutable `yasbd.SUPPORTED_LANGUAGES` tuple or use `list(yasbd.SUPPORTED_LANGUAGES)` for a mutable copy.
+- **Supported language lists** ([#452](https://github.com/speedyk-005/yasbd-lib/pull/452)): `get_supported_langs()` now returns a fresh list and warns on the first call. Before its removal in a future major release, switch to the immutable `yasbd.SUPPORTED_LANGUAGES` tuple or use `list(yasbd.SUPPORTED_LANGUAGES)` for a mutable copy.
 
 ### Fixed
 
