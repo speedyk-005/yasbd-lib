@@ -9,6 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- **Dotted tokens in clean mode** ([#451](https://github.com/speedyk-005/yasbd-lib/pull/451)): Removed the broad OCR-cleaning rule that inserted spaces after periods before capitalized words, preserving dotted email names. This fix is included in the upcoming 1.1.0 release, which is not yet released.
 - **English sentence boundaries before acronyms** ([#447](https://github.com/speedyk-005/yasbd-lib/pull/447)): Split sentences after street abbreviations before acronyms such as `NASA` while keeping compass directions and unit designators with their addresses.
 - **Inline list markers and proper-noun boundaries** ([#448](https://github.com/speedyk-005/yasbd-lib/pull/448)): Prevent mid-word substring false positives in corporate and exclamation rules while preserving list marker splitting and CJK title handling.
 
