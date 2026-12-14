@@ -615,7 +615,13 @@ def load_external_lang_packs(names: list[str],
 
 Import and validate external language pack modules.
 
-Each module must expose a ``PROFILES`` list of ``Rules`` subclasses.
+Each module must expose a ``PROFILES`` list of ``Rules`` subclasses. Each
+profile may declare an optional class-level ``LANG`` attribute (a non-empty
+``str`` without leading or trailing whitespace, normalized to lowercase).
+When ``LANG`` is omitted or ``None``, the language code falls back to
+``profile.__name__.removesuffix("Rules").lower()``. Subclasses inherit
+``LANG`` unless they override it or explicitly set ``LANG = None`` to
+restore class-name fallback.
 
 Caution:
 This function imports arbitrary Python modules by name. Only load lang
@@ -636,7 +642,8 @@ arbitrary code at import time.
 
 **Raises**:
 
-- `LangPackError` - If a language pack module cannot be imported.
+- `LangPackError` - If a language pack module cannot be imported, has no
+  ``PROFILES`` list, or contains an invalid profile.
 
 <a id="yasbd.rules.SUPPORTED_LANGUAGES"></a>
 

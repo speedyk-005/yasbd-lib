@@ -625,6 +625,21 @@ pipe.preserve_quote_and_paren = False
 
 Need support for a language that isn't built in? Plug in your own lang pack. A lang pack is simply a Python module that exposes a `PROFILES` list of `Rules` subclasses.
 
+Each profile can declare an optional class-level `LANG` attribute so descriptive class names register under the desired language code:
+
+```python
+from yasbd.rules.base import Rules
+
+
+class EsperantoRules(Rules):
+    LANG = "eo"
+```
+
+- When `LANG` is omitted or `None`, the code falls back to `profile.__name__.removesuffix("Rules").lower()` (e.g. `EoRules` => `"eo"`).
+- Subclasses inherit `LANG` unless they override it or explicitly set `LANG = None` to restore class-name fallback.
+- Explicit `LANG` values must be non-empty strings without leading or trailing whitespace, and are normalized to lowercase (e.g. `"EO"` => `"eo"`).
+- Later profiles override earlier ones for the same language code (with a warning), and external packs take precedence over built-in languages.
+
 ```python
 from yasbd import BoundaryDetector
 
