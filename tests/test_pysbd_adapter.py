@@ -58,6 +58,13 @@ def test_segment_clean():
     assert result == ["Hello world.", "How are you?", "I'm fine."]
 
 
+def test_segment_clean_preserves_email_address():
+    """Test that clean=True does not split a dotted name in an email address."""
+    seg = Segmenter(clean=True)
+    result = seg.segment("Contact Firstname.Lastname@example.com today.")
+    assert result == ["Contact Firstname.Lastname@example.com today."]
+
+
 def test_sentences_with_char_spans():
     """test that sentences_with_char_spans computes cumulative offsets."""
     seg = Segmenter(language="en")

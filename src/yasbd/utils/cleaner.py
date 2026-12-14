@@ -101,10 +101,6 @@ NEWLINE_BETWEEN_WORD_CHARS = re2.compile(r"(?<=\w)\n(?=\w)")
 # https://regex101.com/r/VMfP98/3/substitution
 NEWLINE_FOLLOWED_BY_PERIOD_FINDER = re.compile(r"\n(?=\.(?=\s))")
 
-# https://regex101.com/r/xN77B6/2/substitution
-NO_SPACE_BETWEEN_SENTENCES_FINDER = re.compile(r"(?<=\w\.)(?=[A-Z][a-z])")
-
-
 def _clean_mojibake(text: str) -> str:
     """Clean mojibake (e.g., "CafÃ©" -> "Café") and unescape HTML entities."""
     if not text:
@@ -126,7 +122,6 @@ def _clean_ocr_text(text: str) -> str:
     cleaned_text = NEWLINE_BETWEEN_WORD_CHARS.sub(" ", cleaned_text)
     cleaned_text = NEWLINE_FOLLOWED_BY_PERIOD_FINDER.sub("", cleaned_text)
     cleaned_text = HEADING_OR_LIST_FINDER.sub(" ", cleaned_text)
-    cleaned_text = NO_SPACE_BETWEEN_SENTENCES_FINDER.sub(" ", cleaned_text)
     cleaned_text = ARTIFACT_FINDER.sub("", cleaned_text)
     cleaned_text = DIFFERENT_HYPENS_FINDER.sub("-", cleaned_text)
     cleaned_text = HYPHENATED_WORD_FINDER.sub("", cleaned_text)
