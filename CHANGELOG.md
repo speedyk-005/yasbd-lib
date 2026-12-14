@@ -7,9 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
-### Changed
+### Added
 
 - **Explicit LANG in language-pack profiles** ([#453](https://github.com/speedyk-005/yasbd-lib/pull/453)): Allow external language-pack Rules profiles to declare an optional class-level LANG attribute for registration while preserving the existing class-name fallback, validation, duplicate warnings, and override precedence.
+- **Inspectable external language packs** ([#454](https://github.com/speedyk-005/yasbd-lib/pull/454)): `BoundaryDetector.external_languages` returns a sorted, immutable tuple of language codes registered by the detector's external language packs.
 
 ### Deprecated
 
