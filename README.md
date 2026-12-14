@@ -170,7 +170,18 @@ Yasbd shines in real-world text processing scenarios where robust sentence bound
 
 </details>
 
-You can also get a list from `yasbd.get_supported_langs`.
+Use `yasbd.SUPPORTED_LANGUAGES` for the immutable tuple of built-in codes, with `"auto"` first. External language packs are specific to each detector.
+
+```python
+from yasbd import SUPPORTED_LANGUAGES
+
+if "en" in SUPPORTED_LANGUAGES:
+    print("English is supported")
+
+codes = list(SUPPORTED_LANGUAGES)  # Make a private copy to edit.
+```
+
+Existing calls to `yasbd.get_supported_langs()` return a fresh list each time and issue a `DeprecationWarning` on the first call. Migrate before the function is removed in a future major release.
 
 ### How Language Profiles Are Built
 

@@ -9,7 +9,7 @@ from yasbd.exceptions import (
     UnsupportedLanguageError,
     YasbdError,
 )
-from yasbd.rules import get_supported_langs
+from yasbd.rules import SUPPORTED_LANGUAGES, get_supported_langs
 
 try:
     __version__ = version("yasbd-lib")
@@ -43,6 +43,7 @@ if _utils_path not in __path__:
     __path__.append(_utils_path)
 
 __all__ = [
+    "SUPPORTED_LANGUAGES",
     "BoundaryDetector",
     "CleanStepError",
     "HookContext",

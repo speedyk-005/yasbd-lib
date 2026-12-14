@@ -51,6 +51,7 @@ A massive thank you to the open source community helping make `yasbd` more accur
 | **[@sanmaxdev](https://github.com/sanmaxdev)** | Language tag normalization helper |
 | **[@SergeyShk](https://github.com/SergeyShk)** | Russian list-closing abbreviations (`и т. д.`, `и т. п.`) before a new sentence |
 | **[@sonalisrisivani](https://github.com/sonalisrisivani)** | Unicode newline-inside-sentence detection fix |
+| **[@Sonike](https://github.com/Sonike)** | Isolated supported-language lists from the immutable built-in language codes |
 | **[@speedyk-005](https://github.com/speedyk-005)** | Maintainer & Creator |
 | **[@sricharanreddycheruku](https://github.com/sricharanreddycheruku)** | Abbreviation (v.s.) and adjacent parenthetical fixes; subtitle sentence alignment, deduplication and revision comparison examples |
 | **[@TEHILLA-O](https://github.com/TEHILLA-O)** | Added `langcodes` and `py3langid` to the `dev` extra so `pytest` runs after one install |

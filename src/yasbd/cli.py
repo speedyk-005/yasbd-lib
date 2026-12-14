@@ -10,12 +10,12 @@ from io import TextIOBase
 from typing import Optional
 
 from yasbd import (
+    SUPPORTED_LANGUAGES,
     BoundaryDetector,
     InvalidInputError,
     ParagraphEOF,
     UnsupportedLanguageError,
     __version__,
-    get_supported_langs,
 )
 from yasbd._vendor.radicli import Arg, Radicli
 
@@ -337,7 +337,7 @@ def clean(
 @cli.command("langs")
 def langs():
     """List supported language codes."""
-    print(", ".join(get_supported_langs()))
+    print(", ".join(SUPPORTED_LANGUAGES))
 
 
 def main():

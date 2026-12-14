@@ -1,8 +1,8 @@
 import difflib
 import warnings
-from functools import cache
 from importlib import import_module
 from pathlib import Path
+from threading import Lock
 
 from yasbd.exceptions import LangPackError, UnsupportedLanguageError
 from yasbd.utils.logger import log_info
@@ -120,24 +120,52 @@ def load_external_lang_packs(names: list[str], *, verbose: bool = False) -> dict
                     f"Details: {e!s}"
                 ) from e
 
-    get_supported_langs.cache_clear()
     return registry
 
 
-@cache
-def get_supported_langs() -> list[str]:
-    """Discover and cache supported language codes.
-
-    Returns a sorted list of ``auto`` plus all language codes from
-    the built-in rules directory and any registered language packs.
-    """
+def _discover_supported_languages() -> tuple[str, ...]:
     rules_dir = Path(__file__).parent
     langs = {
         f.stem
         for f in rules_dir.iterdir()
         if f.suffix == ".py" and f.stem not in ("_template", "base", "__init__")
     }
-    return ["auto", *sorted(langs)]
+    return ("auto", *sorted(langs))
+
+
+SUPPORTED_LANGUAGES: tuple[str, ...] = _discover_supported_languages()
+"""Immutable tuple of ``auto`` followed by the sorted built-in language codes."""
+
+_warning_lock = Lock()
+_warned_about_get_supported_langs = False
+
+
+def get_supported_langs() -> list[str]:
+    """Return a new list of supported language codes for compatibility.
+
+    Use ``yasbd.SUPPORTED_LANGUAGES`` for read-only access or
+    ``list(yasbd.SUPPORTED_LANGUAGES)`` for a mutable copy. External language
+    packs are registered separately for each detector.
+
+    Returns:
+        A fresh list with ``auto`` first, then the sorted built-in language codes.
+
+    Warns:
+        DeprecationWarning: On the first call. This function will be removed
+            in a future major release.
+    """
+    global _warned_about_get_supported_langs  # noqa: PLW0603
+    with _warning_lock:
+        first_call = not _warned_about_get_supported_langs
+        _warned_about_get_supported_langs = True
+    if first_call:
+        warnings.warn(
+            "get_supported_langs() returns a list copy and will be removed in a "
+            "future major release. Use SUPPORTED_LANGUAGES for immutable access.",
+            DeprecationWarning,
+            stacklevel=2,
+        )
+    return list(SUPPORTED_LANGUAGES)
 
 
 def load_rule(lang: str, *, ext_registry: dict, verbose: bool = False) -> Rules:
@@ -167,12 +195,11 @@ def load_rule(lang: str, *, ext_registry: dict, verbose: bool = False) -> Rules:
     except ModuleNotFoundError as e:
         if lang not in str(e):
             raise
-        supported = get_supported_langs()
         msg = (
             f"{lang!r} doesn't fit any cutting profile I know.\n"
-            f"Supported language codes:\n  {' · '.join(supported)}"
+            f"Supported language codes:\n  {' · '.join(SUPPORTED_LANGUAGES)}"
         )
-        if close := difflib.get_close_matches(lang, supported, n=3, cutoff=0.5):
+        if close := difflib.get_close_matches(lang, SUPPORTED_LANGUAGES, n=3, cutoff=0.5):
             msg += f"\n\n💭 Perhaps you meant {' or '.join(repr(c) for c in close)}?"
         raise UnsupportedLanguageError(msg) from None
 
