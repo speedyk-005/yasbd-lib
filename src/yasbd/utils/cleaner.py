@@ -101,6 +101,7 @@ NEWLINE_BETWEEN_WORD_CHARS = re2.compile(r"(?<=\w)\n(?=\w)")
 # https://regex101.com/r/VMfP98/3/substitution
 NEWLINE_FOLLOWED_BY_PERIOD_FINDER = re.compile(r"\n(?=\.(?=\s))")
 
+
 def _clean_mojibake(text: str) -> str:
     """Clean mojibake (e.g., "CafÃ©" -> "Café") and unescape HTML entities."""
     if not text:
