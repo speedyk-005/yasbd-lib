@@ -12,13 +12,25 @@ class LangRules(Rules):
     (please, not all of them). Then remove the others.
 
     Important:
-        The class name must end with ``"Rules"``.
-        The language code is derived by removing the suffix
-        and lowercasing: ``FrRules`` => ``"fr"``.
+        For external language packs, you may set an explicit class-level
+        ``LANG`` attribute (e.g., ``class EsperantoRules(Rules): LANG = "eo"``)
+        to register under that code instead of the class name. ``LANG`` must be
+        a non-empty ``str`` without leading or trailing whitespace, and is
+        normalized to lowercase.
+
+        When ``LANG`` is omitted or ``None``, the class name should end with
+        ``"Rules"`` and the language code is derived by removing the suffix
+        and lowercasing: ``FrRules`` => ``"fr"``. Subclasses inherit ``LANG``
+        unless they override it or explicitly set ``LANG = None`` to restore
+        class-name fallback.
         Use the ISO 639-1 two-letter code whenever
         a standard code exists. This is the value you pass to
         ``BoundaryDetector(lang="...")``.
     """
+
+    # Optional explicit language code for external language packs (overrides
+    # class-name fallback; set to None or omit to derive from the class name).
+    LANG = None
 
     # Extra sentence terminators used by the language.
     TERMINATORS = Rules.TERMINATORS | {...}

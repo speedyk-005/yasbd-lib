@@ -18,6 +18,7 @@ A massive thank you to the open source community helping make `yasbd` more accur
 | **[@ColumbusLabs](https://github.com/ColumbusLabs)** | Preserve word boundaries across StreamCleaner line breaks |
 | **[@ctdpnh7nhz-alt](https://github.com/ctdpnh7nhz-alt)** | Excluded digit-preceded units from `TITLE_ABBRVS` boundary matcher; added Vietnamese administrative division prefixes to `ViRules.INLINE_ONLY_ABBRVS` |
 | **[@ddelrio1986](https://github.com/ddelrio1986)** | Spelling and grammar fixes in docs |
+| **[@DevByPurva](https://github.com/DevByPurva)** | Optional explicit `LANG` attribute support for external language-pack profiles |
 | **[@DYNOSuprovo](https://github.com/DYNOSuprovo)** | Swahili address + currency and German/Dutch unit abbreviations fix; Amharic quotative construction improvements; sentence modification example |
 | **[@GreedyC](https://github.com/GreedyC)** | Scientific dotted abbreviation fix |
 | **[@HarshRajSinghania](https://github.com/HarshRajSinghania)** | Russian/Ukrainian `стор.` and `кв.` reference abbreviations |

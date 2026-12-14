@@ -24,10 +24,41 @@ def _validate_profile(profile: type, name: str) -> None:
         raise TypeError(f"Profile {profile.__name__!r} must not override apply().")
 
 
+def _resolve_lang_code(profile: type[Rules]) -> str:
+    """Resolve and validate the registration language code for a Rules profile.
+
+    Uses ``profile.LANG`` when defined and not ``None``; otherwise falls back to
+    ``profile.__name__.removesuffix("Rules").lower()``.
+    """
+    explicit_lang = getattr(profile, "LANG", None)
+    if explicit_lang is None:
+        return profile.__name__.removesuffix("Rules").lower()
+
+    if not isinstance(explicit_lang, str):
+        raise TypeError(
+            f"Profile {profile.__name__!r} LANG must be a non-empty str, "
+            f"got {type(explicit_lang).__name__}."
+        )
+
+    if not explicit_lang.strip() or explicit_lang != explicit_lang.strip():
+        raise TypeError(
+            f"Profile {profile.__name__!r} LANG must be a non-empty string "
+            "without leading or trailing whitespace."
+        )
+
+    return explicit_lang.lower()
+
+
 def load_external_lang_packs(names: list[str], *, verbose: bool = False) -> dict:
     """Import and validate external language pack modules.
 
-    Each module must expose a ``PROFILES`` list of ``Rules`` subclasses.
+    Each module must expose a ``PROFILES`` list of ``Rules`` subclasses. Each
+    profile may declare an optional class-level ``LANG`` attribute (a non-empty
+    ``str`` without leading or trailing whitespace, normalized to lowercase).
+    When ``LANG`` is omitted or ``None``, the language code falls back to
+    ``profile.__name__.removesuffix("Rules").lower()``. Subclasses inherit
+    ``LANG`` unless they override it or explicitly set ``LANG = None`` to
+    restore class-name fallback.
 
     Caution:
         This function imports arbitrary Python modules by name. Only load lang
@@ -43,7 +74,8 @@ def load_external_lang_packs(names: list[str], *, verbose: bool = False) -> dict
         Dict of ``{lang_code: (pack_name, Rules_class)}`` entries.
 
     Raises:
-        LangPackError: If a language pack module cannot be imported.
+        LangPackError: If a language pack module cannot be imported, has no
+            ``PROFILES`` list, or contains an invalid profile.
     """
     registry: dict = {}
     for name in names:
@@ -66,7 +98,7 @@ def load_external_lang_packs(names: list[str], *, verbose: bool = False) -> dict
         for profile in profiles:
             try:
                 _validate_profile(profile, name)
-                lang_code = profile.__name__.removesuffix("Rules").lower()
+                lang_code = _resolve_lang_code(profile)
                 if lang_code in registry:
                     prev_name, _ = registry[lang_code]
                     warnings.warn(
