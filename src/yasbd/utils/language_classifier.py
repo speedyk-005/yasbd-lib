@@ -1,9 +1,9 @@
 import math
 from functools import lru_cache
 
-from yasbd.rules import get_supported_langs
+from yasbd.rules import SUPPORTED_LANGUAGES
 
-PREFERRED = get_supported_langs()
+PREFERRED = SUPPORTED_LANGUAGES
 TOP_K = 5
 
 # Maximum allowed log-score difference from the best candidate.

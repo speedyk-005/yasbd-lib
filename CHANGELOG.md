@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Deprecated
+
+- **Supported language lists** ([#452](https://github.com/speedyk-005/yasbd-lib/pull/452)) — `get_supported_langs()` now returns a fresh list and warns on the first call. Before its removal in a future major release, switch to the immutable `yasbd.SUPPORTED_LANGUAGES` tuple or use `list(yasbd.SUPPORTED_LANGUAGES)` for a mutable copy.
+
 ### Fixed
 
 - **Dotted tokens in clean mode** ([#451](https://github.com/speedyk-005/yasbd-lib/pull/451)): Removed the broad OCR-cleaning rule that inserted spaces after periods before capitalized words, preserving dotted email names.

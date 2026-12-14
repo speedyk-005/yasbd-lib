@@ -47,6 +47,7 @@
 * [yasbd.rules.id](#yasbd.rules.id)
 * [yasbd.rules](#yasbd.rules)
   * [load\_external\_lang\_packs](#yasbd.rules.load_external_lang_packs)
+  * [SUPPORTED\_LANGUAGES](#yasbd.rules.SUPPORTED_LANGUAGES)
   * [get\_supported\_langs](#yasbd.rules.get_supported_langs)
   * [load\_rule](#yasbd.rules.load_rule)
 * [yasbd.rules.it](#yasbd.rules.it)
@@ -637,19 +638,35 @@ arbitrary code at import time.
 
 - `LangPackError` - If a language pack module cannot be imported.
 
+<a id="yasbd.rules.SUPPORTED_LANGUAGES"></a>
+
+#### SUPPORTED\_LANGUAGES
+
+Immutable tuple of ``auto`` followed by the sorted built-in language codes.
+
 <a id="yasbd.rules.get_supported_langs"></a>
 
 #### get\_supported\_langs
 
 ```python
-@cache
 def get_supported_langs() -> list[str]
 ```
 
-Discover and cache supported language codes.
+Return a new list of supported language codes for compatibility.
 
-Returns a sorted list of ``auto`` plus all language codes from
-the built-in rules directory and any registered language packs.
+Use ``yasbd.SUPPORTED_LANGUAGES`` for read-only access or
+``list(yasbd.SUPPORTED_LANGUAGES)`` for a mutable copy. External language
+packs are registered separately for each detector.
+
+**Returns**:
+
+  A fresh list with ``auto`` first, then the sorted built-in language codes.
+
+
+**Warns**:
+
+- `DeprecationWarning` - On the first call. This function will be removed
+  in a future major release.
 
 <a id="yasbd.rules.load_rule"></a>
 
