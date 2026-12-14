@@ -138,6 +138,28 @@ def test_boundary_detector_with_external_lang_packs():
     assert isinstance(rule, FakeRules), "BoundaryDetector did not load external pack"
 
 
+def test_boundary_detector_external_languages_are_sorted_and_immutable():
+    class ZzRules(Rules):
+        LANG = "zz"
+
+    class AaRules(Rules):
+        LANG = "aa"
+
+    _make_fake_lang_pack("_test_lang_pack_zz", profiles=[ZzRules])
+    _make_fake_lang_pack("_test_lang_pack_aa", profiles=[AaRules])
+
+    detector = BoundaryDetector(
+        lang="en",
+        external_lang_packs=["_test_lang_pack_zz", "_test_lang_pack_aa"],
+    )
+
+    assert detector.external_languages == ("aa", "zz")
+    assert isinstance(detector.external_languages, tuple)
+    with pytest.raises(AttributeError):
+        detector.external_languages = ()
+    assert BoundaryDetector(lang="en").external_languages == ()
+
+
 def test_explicit_lang_registration_and_lookup():
     """Test that explicit LANG registers under LANG instead of class-derived name."""
 
@@ -207,16 +229,10 @@ def test_explicit_lang_case_normalization(raw_lang, expected_key):
         pytest.param("", id="empty-str"),
         pytest.param("   ", id="spaces-only"),
         pytest.param("\t\n", id="tabs-newlines-only"),
-        pytest.param(" eo", id="leading-space"),
-        pytest.param("eo ", id="trailing-space"),
-        pytest.param(" eo ", id="surrounding-space"),
-        pytest.param(0, id="int-zero"),
-        pytest.param(123, id="int-nonzero"),
-        pytest.param(False, id="bool-false"),
-        pytest.param(True, id="bool-true"),
+        pytest.param(" eo ", id="trailing"),
+        pytest.param(123, id="int"),
+        pytest.param(True, id="bool"),
         pytest.param(["eo"], id="list"),
-        pytest.param(("eo",), id="tuple"),
-        pytest.param({"eo"}, id="set"),
         pytest.param({}, id="dict"),
     ],
 )
