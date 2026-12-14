@@ -156,6 +156,7 @@ A few rules keep the review queue running smoothly:
 - **Limit submission velocity:** A maximum of **5 pull requests per contributor per day** is allowed to prevent review queue exhaustion.
 - Keep no more than two pull requests open at once. If you are at the limit, merge one before opening the next. A pile of unmerged branches only gums up the queue and drags out reviews.
 - Feature work and substantial enhancements must start with a GitHub issue and receive maintainer sign-off before a PR is opened; do not raise a feature PR directly unless the issue has been explicitly approved.
+- For larger changes spanning multiple files or components, prefer multiple atomic commits with clear messages so reviewers can follow how the pieces fit together. Keep related implementation, tests, and docs together when they form one coherent step; don't create one commit per file. A single commit is fine for a small, self-contained change.
 - A PR that has been reviewed and then sits unfixed for weeks may be closed or superseded. Review comments are a request for action, not a suggestion. If you cannot get back to it promptly, say so, and we will decide whether to close it or hand it to someone else.
 - If multiple pull requests address the same issue, we evaluate them based on code quality and test coverage. If the implementations are structurally identical, we merge the earliest submission.
 - Use the [PULL_REQUEST_TEMPLATE.md](.github/PULL_REQUEST_TEMPLATE.md) when submitting.
