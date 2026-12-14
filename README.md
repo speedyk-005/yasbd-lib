@@ -644,9 +644,12 @@ class EsperantoRules(Rules):
 from yasbd import BoundaryDetector
 
 detector = BoundaryDetector(lang="eo", external_lang_packs=["yasbd_auxlang"])
+
 # Inspect the language codes registered by the loaded packs
 print(detector.external_languages)
-detector.segment("Saluton. Kiel vi fartas?")
+
+sents = detector.segment("Saluton. Kiel vi fartas?")
+print(sents)
 ```
 
 > [!CAUTION]
