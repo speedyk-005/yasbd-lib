@@ -1,9 +1,10 @@
 import sys
 import types
+import warnings
 
 import pytest
 
-from yasbd import BoundaryDetector
+from yasbd import BoundaryDetector, get_supported_langs, rules
 from yasbd.exceptions import LangPackError
 from yasbd.rules import load_external_lang_packs, load_rule
 from yasbd.rules.base import Rules
@@ -25,6 +26,34 @@ def _cleanup():
     for name in list(sys.modules):
         if name.startswith("_test_lang_pack_"):
             del sys.modules[name]
+
+
+def test_supported_language_lists_are_independent(monkeypatch):
+    monkeypatch.setattr(rules, "_warned_about_get_supported_langs", False)
+    with warnings.catch_warnings(record=True) as caught:
+        warnings.simplefilter("always")
+        codes = get_supported_langs()
+        assert isinstance(codes, list)
+        codes.remove("en")
+        fresh = get_supported_langs()
+
+    assert len(caught) == 1
+    assert caught[0].category is DeprecationWarning
+    assert "SUPPORTED_LANGUAGES" in str(caught[0].message)
+    assert caught[0].filename == __file__
+    assert "en" in fresh
+    assert tuple(fresh) == rules.SUPPORTED_LANGUAGES
+
+
+def test_supported_languages_are_immutable_and_shared():
+    from yasbd import SUPPORTED_LANGUAGES
+    from yasbd.utils.language_classifier import PREFERRED
+
+    assert isinstance(SUPPORTED_LANGUAGES, tuple)
+    assert SUPPORTED_LANGUAGES is rules.SUPPORTED_LANGUAGES
+    assert PREFERRED is SUPPORTED_LANGUAGES
+    assert SUPPORTED_LANGUAGES[0] == "auto"
+    assert SUPPORTED_LANGUAGES[1:] == tuple(sorted(set(SUPPORTED_LANGUAGES[1:])))
 
 
 def test_import_error():

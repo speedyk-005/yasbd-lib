@@ -5,7 +5,7 @@ from itertools import chain, pairwise, tee
 from typing import TypedDict
 
 from yasbd.exceptions import HookError, InvalidInputError
-from yasbd.rules import get_supported_langs, load_external_lang_packs, load_rule
+from yasbd.rules import SUPPORTED_LANGUAGES, load_external_lang_packs, load_rule
 from yasbd.utils.cleaner_stub import StreamCleanerStub
 from yasbd.utils.input_validator import validate_inputs
 from yasbd.utils.language_classifier import classify_language
@@ -93,7 +93,7 @@ class BoundaryDetector:
 
         if not lang:
             raise InvalidInputError(
-                f"'lang' is required.\nOptions: {', '.join(get_supported_langs())}"
+                f"'lang' is required.\nOptions: {', '.join(SUPPORTED_LANGUAGES)}"
             )
         self.lang = lang.lower()
 
