@@ -129,6 +129,11 @@ class BoundaryDetector:
         self._lang = lang
         log_info(self.verbose, "Language switched from {} to {}", old_lang, self._lang)
 
+    @property
+    def external_languages(self) -> tuple[str, ...]:
+        """Language codes registered by this detector's external language packs."""
+        return tuple(sorted(self._ext_registry))
+
     def _get_rule(self, lang: str, snippet: str = "") -> object:
         """Return the rule object for *lang*, using a 5-entry LRU cache.
 

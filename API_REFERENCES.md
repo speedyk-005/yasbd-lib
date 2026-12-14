@@ -5,6 +5,7 @@
   * [BoundaryDetector](#yasbd.boundary_detector.BoundaryDetector)
     * [\_\_init\_\_](#yasbd.boundary_detector.BoundaryDetector.__init__)
     * [lang](#yasbd.boundary_detector.BoundaryDetector.lang)
+    * [external\_languages](#yasbd.boundary_detector.BoundaryDetector.external_languages)
     * [detect](#yasbd.boundary_detector.BoundaryDetector.detect)
     * [segment](#yasbd.boundary_detector.BoundaryDetector.segment)
 * [yasbd.cli](#yasbd.cli)
@@ -177,6 +178,17 @@ def lang() -> str
 ```
 
 ISO language code of the active rule set.
+
+<a id="yasbd.boundary_detector.BoundaryDetector.external_languages"></a>
+
+#### external\_languages
+
+```python
+@property
+def external_languages() -> tuple[str, ...]
+```
+
+Language codes registered by this detector's external language packs.
 
 <a id="yasbd.boundary_detector.BoundaryDetector.detect"></a>
 
