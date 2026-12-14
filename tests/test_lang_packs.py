@@ -4,7 +4,7 @@ import warnings
 
 import pytest
 
-from yasbd import BoundaryDetector, get_supported_langs, UnsupportedLanguageError, rules
+from yasbd import BoundaryDetector, UnsupportedLanguageError, get_supported_langs, rules
 from yasbd.exceptions import LangPackError
 from yasbd.rules import load_external_lang_packs, load_rule
 from yasbd.rules.base import Rules

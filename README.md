@@ -635,9 +635,9 @@ class EsperantoRules(Rules):
     LANG = "eo"
 ```
 
-- When `LANG` is omitted or `None`, the code falls back to `profile.__name__.removesuffix("Rules").lower()` (e.g. `EoRules` → `"eo"`).
+- When `LANG` is omitted or `None`, the code falls back to `profile.__name__.removesuffix("Rules").lower()` (e.g. `EoRules` => `"eo"`).
 - Subclasses inherit `LANG` unless they override it or explicitly set `LANG = None` to restore class-name fallback.
-- Explicit `LANG` values must be non-empty strings without leading or trailing whitespace, and are normalized to lowercase (e.g. `"EO"` → `"eo"`).
+- Explicit `LANG` values must be non-empty strings without leading or trailing whitespace, and are normalized to lowercase (e.g. `"EO"` => `"eo"`).
 - Later profiles override earlier ones for the same language code (with a warning), and external packs take precedence over built-in languages.
 
 ```python
