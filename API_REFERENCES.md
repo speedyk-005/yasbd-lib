@@ -1,5 +1,48 @@
 # Table of Contents
 
+* [yasbd](#yasbd)
+  * [register\_spacy\_component](#yasbd.register_spacy_component)
+* [yasbd.\_vendor.radicli](#yasbd._vendor.radicli)
+* [yasbd.\_vendor.radicli.cli](#yasbd._vendor.radicli.cli)
+  * [Command](#yasbd._vendor.radicli.cli.Command)
+    * [to\_static\_json](#yasbd._vendor.radicli.cli.Command.to_static_json)
+    * [from\_static\_json](#yasbd._vendor.radicli.cli.Command.from_static_json)
+    * [from\_function](#yasbd._vendor.radicli.cli.Command.from_function)
+  * [Radicli](#yasbd._vendor.radicli.cli.Radicli)
+    * [\_\_init\_\_](#yasbd._vendor.radicli.cli.Radicli.__init__)
+    * [command](#yasbd._vendor.radicli.cli.Radicli.command)
+    * [command\_with\_extra](#yasbd._vendor.radicli.cli.Radicli.command_with_extra)
+    * [subcommand](#yasbd._vendor.radicli.cli.Radicli.subcommand)
+    * [subcommand\_with\_extra](#yasbd._vendor.radicli.cli.Radicli.subcommand_with_extra)
+    * [placeholder](#yasbd._vendor.radicli.cli.Radicli.placeholder)
+    * [call](#yasbd._vendor.radicli.cli.Radicli.call)
+    * [run](#yasbd._vendor.radicli.cli.Radicli.run)
+    * [get\_parsers](#yasbd._vendor.radicli.cli.Radicli.get_parsers)
+    * [parse](#yasbd._vendor.radicli.cli.Radicli.parse)
+    * [format\_info](#yasbd._vendor.radicli.cli.Radicli.format_info)
+    * [to\_static\_json](#yasbd._vendor.radicli.cli.Radicli.to_static_json)
+    * [to\_static](#yasbd._vendor.radicli.cli.Radicli.to_static)
+    * [document](#yasbd._vendor.radicli.cli.Radicli.document)
+* [yasbd.\_vendor.radicli.document](#yasbd._vendor.radicli.document)
+  * [document\_cli](#yasbd._vendor.radicli.document.document_cli)
+* [yasbd.\_vendor.radicli.parser](#yasbd._vendor.radicli.parser)
+  * [HelpFormatter](#yasbd._vendor.radicli.parser.HelpFormatter)
+* [yasbd.\_vendor.radicli.static](#yasbd._vendor.radicli.static)
+  * [StaticRadicli](#yasbd._vendor.radicli.static.StaticRadicli)
+    * [run](#yasbd._vendor.radicli.static.StaticRadicli.run)
+    * [load](#yasbd._vendor.radicli.static.StaticRadicli.load)
+* [yasbd.\_vendor.radicli.util](#yasbd._vendor.radicli.util)
+  * [SimpleFrozenDict](#yasbd._vendor.radicli.util.SimpleFrozenDict)
+  * [Arg](#yasbd._vendor.radicli.util.Arg)
+  * [ArgparseArg](#yasbd._vendor.radicli.util.ArgparseArg)
+    * [to\_argparse](#yasbd._vendor.radicli.util.ArgparseArg.to_argparse)
+    * [to\_static\_json](#yasbd._vendor.radicli.util.ArgparseArg.to_static_json)
+    * [from\_static\_json](#yasbd._vendor.radicli.util.ArgparseArg.from_static_json)
+  * [get\_arg](#yasbd._vendor.radicli.util.get_arg)
+  * [find\_base\_type](#yasbd._vendor.radicli.util.find_base_type)
+  * [stringify\_type](#yasbd._vendor.radicli.util.stringify_type)
+  * [format\_type](#yasbd._vendor.radicli.util.format_type)
+  * [expand\_error\_subclasses](#yasbd._vendor.radicli.util.expand_error_subclasses)
 * [yasbd.boundary\_detector](#yasbd.boundary_detector)
   * [HookContext](#yasbd.boundary_detector.HookContext)
   * [BoundaryDetector](#yasbd.boundary_detector.BoundaryDetector)
@@ -21,8 +64,11 @@
   * [LangPackError](#yasbd.exceptions.LangPackError)
   * [CleanStepError](#yasbd.exceptions.CleanStepError)
   * [HookError](#yasbd.exceptions.HookError)
-* [yasbd](#yasbd)
-  * [register\_spacy\_component](#yasbd.register_spacy_component)
+* [yasbd.rules](#yasbd.rules)
+  * [load\_external\_lang\_packs](#yasbd.rules.load_external_lang_packs)
+  * [SUPPORTED\_LANGUAGES](#yasbd.rules.SUPPORTED_LANGUAGES)
+  * [get\_supported\_langs](#yasbd.rules.get_supported_langs)
+  * [load\_rule](#yasbd.rules.load_rule)
 * [yasbd.rules.af](#yasbd.rules.af)
 * [yasbd.rules.am](#yasbd.rules.am)
 * [yasbd.rules.ar](#yasbd.rules.ar)
@@ -46,11 +92,6 @@
 * [yasbd.rules.ht](#yasbd.rules.ht)
 * [yasbd.rules.hy](#yasbd.rules.hy)
 * [yasbd.rules.id](#yasbd.rules.id)
-* [yasbd.rules](#yasbd.rules)
-  * [load\_external\_lang\_packs](#yasbd.rules.load_external_lang_packs)
-  * [SUPPORTED\_LANGUAGES](#yasbd.rules.SUPPORTED_LANGUAGES)
-  * [get\_supported\_langs](#yasbd.rules.get_supported_langs)
-  * [load\_rule](#yasbd.rules.load_rule)
 * [yasbd.rules.it](#yasbd.rules.it)
 * [yasbd.rules.ja](#yasbd.rules.ja)
 * [yasbd.rules.kk](#yasbd.rules.kk)
@@ -73,10 +114,10 @@
 * [yasbd.rules.ur](#yasbd.rules.ur)
 * [yasbd.rules.vi](#yasbd.rules.vi)
 * [yasbd.rules.zh](#yasbd.rules.zh)
+* [yasbd.utils](#yasbd.utils)
 * [yasbd.utils.cleaner](#yasbd.utils.cleaner)
   * [StreamCleaner](#yasbd.utils.cleaner.StreamCleaner)
     * [\_\_init\_\_](#yasbd.utils.cleaner.StreamCleaner.__init__)
-* [yasbd.utils](#yasbd.utils)
 * [yasbd.utils.input\_validator](#yasbd.utils.input_validator)
   * [validate\_inputs](#yasbd.utils.input_validator.validate_inputs)
 * [yasbd.utils.lang\_code\_normalizer](#yasbd.utils.lang_code_normalizer)
@@ -102,6 +143,471 @@
   * [create\_yasbd](#yasbd.utils.spacy_component.create_yasbd)
 * [yasbd.utils.trie](#yasbd.utils.trie)
   * [build\_optimized\_pattern](#yasbd.utils.trie.build_optimized_pattern)
+
+<a id="yasbd"></a>
+
+# yasbd
+
+<a id="yasbd.register_spacy_component"></a>
+
+#### register\_spacy\_component
+
+```python
+def register_spacy_component()
+```
+
+Register the yasbd spaCy pipeline component on demand.
+
+Call this to add the ``yasbd`` component factory to spaCy's registry.
+Requires spaCy v3+ to be installed.
+
+Examples
+--------
+>>> import spacy
+>>> from yasbd import register_spacy_component
+>>> register_spacy_component()
+>>> nlp = spacy.blank("en")
+>>> nlp.add_pipe("yasbd", first=True, config={"lang": "en"})
+
+<a id="yasbd._vendor.radicli"></a>
+
+# yasbd.\_vendor.radicli
+
+<a id="yasbd._vendor.radicli.cli"></a>
+
+# yasbd.\_vendor.radicli.cli
+
+<a id="yasbd._vendor.radicli.cli.Command"></a>
+
+## Command Objects
+
+```python
+@dataclass
+class Command()
+```
+
+<a id="yasbd._vendor.radicli.cli.Command.to_static_json"></a>
+
+#### to\_static\_json
+
+```python
+def to_static_json() -> StaticCommand
+```
+
+Convert the command to a JSON-serializable dict.
+
+<a id="yasbd._vendor.radicli.cli.Command.from_static_json"></a>
+
+#### from\_static\_json
+
+```python
+@classmethod
+def from_static_json(
+    cls, data: StaticCommand, converters: ConvertersType = SimpleFrozenDict()
+) -> "Command"
+```
+
+Initialize the static command from a JSON-serializable dict.
+
+<a id="yasbd._vendor.radicli.cli.Command.from_function"></a>
+
+#### from\_function
+
+```python
+@classmethod
+def from_function(
+    cls,
+    name: str,
+    args: dict[str, Arg],
+    func: Callable,
+    *,
+    parent: Optional[str] = None,
+    allow_extra: bool = False,
+    extra_key: str = DEFAULT_EXTRA_KEY,
+    converters: ConvertersType = SimpleFrozenDict()
+) -> "Command"
+```
+
+Create a command from a function and its argument annotations.
+
+<a id="yasbd._vendor.radicli.cli.Radicli"></a>
+
+## Radicli Objects
+
+```python
+class Radicli()
+```
+
+<a id="yasbd._vendor.radicli.cli.Radicli.__init__"></a>
+
+#### \_\_init\_\_
+
+```python
+def __init__(*,
+             prog: Optional[str] = None,
+             help: str = "",
+             version: Optional[str] = None,
+             converters: ConvertersType = SimpleFrozenDict(),
+             errors: Optional[ErrorHandlersType] = None,
+             extra_key: str = DEFAULT_EXTRA_KEY,
+             fill_defaults: bool = True) -> None
+```
+
+Initialize the CLI and create the registry.
+
+<a id="yasbd._vendor.radicli.cli.Radicli.command"></a>
+
+#### command
+
+```python
+def command(_name: str, **args: Arg) -> Callable[[_CallableT], _CallableT]
+```
+
+The decorator used to wrap command functions.
+
+<a id="yasbd._vendor.radicli.cli.Radicli.command_with_extra"></a>
+
+#### command\_with\_extra
+
+```python
+def command_with_extra(_name: str,
+                       **args: Arg) -> Callable[[_CallableT], _CallableT]
+```
+
+The decorator used to wrap command functions. Supports additional
+arguments passed in as the keyword arg self.extra_key as a list.
+
+<a id="yasbd._vendor.radicli.cli.Radicli.subcommand"></a>
+
+#### subcommand
+
+```python
+def subcommand(_parent: str, _name: str,
+               **args: Arg) -> Callable[[_CallableT], _CallableT]
+```
+
+The decorator used to wrap subcommand functions.
+
+<a id="yasbd._vendor.radicli.cli.Radicli.subcommand_with_extra"></a>
+
+#### subcommand\_with\_extra
+
+```python
+def subcommand_with_extra(_parent: str, _name: str,
+                          **args: Arg) -> Callable[[_CallableT], _CallableT]
+```
+
+The decorator used to wrap subcommand functions. Supports additional
+arguments passed in as the keyword arg self.extra_key as a list.
+
+<a id="yasbd._vendor.radicli.cli.Radicli.placeholder"></a>
+
+#### placeholder
+
+```python
+def placeholder(name: str, *, description: Optional[str] = None) -> None
+```
+
+Add empty parent command placeholder with help for subcommands.
+
+<a id="yasbd._vendor.radicli.cli.Radicli.call"></a>
+
+#### call
+
+```python
+def call(command: Command, args: Optional[list[str]] = None) -> None
+```
+
+Call a single command.
+
+<a id="yasbd._vendor.radicli.cli.Radicli.run"></a>
+
+#### run
+
+```python
+def run(args: Optional[list[str]] = None) -> None
+```
+
+Run the CLI. Should typically be used in the __main__.py nested under a
+`if __name__ == "__main__":` block.
+
+<a id="yasbd._vendor.radicli.cli.Radicli.get_parsers"></a>
+
+#### get\_parsers
+
+```python
+def get_parsers(
+    command: Command, subcommands: dict[str, Command] = SimpleFrozenDict()
+) -> tuple[ArgumentParser, dict[str, tuple[ArgumentParser, Command]]]
+```
+
+Get parser for a given command.
+
+<a id="yasbd._vendor.radicli.cli.Radicli.parse"></a>
+
+#### parse
+
+```python
+def parse(args: list[str],
+          command: Command,
+          subcommands: dict[str, Command] = SimpleFrozenDict(),
+          *,
+          allow_partial: bool = False) -> dict[str, Any]
+```
+
+Parse a list of arguments. Can also be used for testing.
+
+<a id="yasbd._vendor.radicli.cli.Radicli.format_info"></a>
+
+#### format\_info
+
+```python
+def format_info() -> str
+```
+
+Nicely format the available command overview and add subcommands.
+
+<a id="yasbd._vendor.radicli.cli.Radicli.to_static_json"></a>
+
+#### to\_static\_json
+
+```python
+def to_static_json() -> StaticData
+```
+
+Convert the CLI to a JSON-serializable dict.
+
+<a id="yasbd._vendor.radicli.cli.Radicli.to_static"></a>
+
+#### to\_static
+
+```python
+def to_static(file_path: str | Path) -> Path
+```
+
+Generate a static representation of the CLI for StaticRadicli.
+
+<a id="yasbd._vendor.radicli.cli.Radicli.document"></a>
+
+#### document
+
+```python
+def document(
+    title: Optional[str] = None,
+    description: Optional[str] = None,
+    comment: Optional[str] = DEFAULT_DOCS_COMNENT,
+    path_root: Path = Path.cwd()
+) -> str
+```
+
+Generate Markdown-formatted documentation for a CLI.
+
+<a id="yasbd._vendor.radicli.document"></a>
+
+# yasbd.\_vendor.radicli.document
+
+<a id="yasbd._vendor.radicli.document.document_cli"></a>
+
+#### document\_cli
+
+```python
+def document_cli(cli: "Radicli",
+                 title: str | None = None,
+                 description: str | None = None,
+                 comment: str | None = DEFAULT_DOCS_COMNENT,
+                 path_root: Path | None = None) -> str
+```
+
+Generate Markdown-formatted documentation for a CLI.
+
+<a id="yasbd._vendor.radicli.parser"></a>
+
+# yasbd.\_vendor.radicli.parser
+
+<a id="yasbd._vendor.radicli.parser.HelpFormatter"></a>
+
+## HelpFormatter Objects
+
+```python
+class HelpFormatter(argparse.HelpFormatter)
+```
+
+Custom help formatter that truncates text and adds defaults.
+
+<a id="yasbd._vendor.radicli.static"></a>
+
+# yasbd.\_vendor.radicli.static
+
+<a id="yasbd._vendor.radicli.static.StaticRadicli"></a>
+
+## StaticRadicli Objects
+
+```python
+class StaticRadicli(Radicli)
+```
+
+<a id="yasbd._vendor.radicli.static.StaticRadicli.run"></a>
+
+#### run
+
+```python
+def run(args: list[str] | None = None) -> None
+```
+
+Run the static CLI. Should usually happen before importing and running
+the live CLI so the static CLI can show help or raise errors and
+exit, without requiring importing the live CLI.
+
+<a id="yasbd._vendor.radicli.static.StaticRadicli.load"></a>
+
+#### load
+
+```python
+@classmethod
+def load(
+    cls,
+    file_path: str | Path,
+    debug: bool = False,
+    disable: bool = False,
+    converters: ConvertersType = SimpleFrozenDict()
+) -> "StaticRadicli"
+```
+
+Load the static CLI from a file path created with Radicli.to_static.
+
+<a id="yasbd._vendor.radicli.util"></a>
+
+# yasbd.\_vendor.radicli.util
+
+<a id="yasbd._vendor.radicli.util.SimpleFrozenDict"></a>
+
+## SimpleFrozenDict Objects
+
+```python
+class SimpleFrozenDict(dict)
+```
+
+Simplified implementation of a frozen dict, mainly used as default
+function or method argument (for arguments that should default to empty
+dictionary).
+
+<a id="yasbd._vendor.radicli.util.Arg"></a>
+
+## Arg Objects
+
+```python
+@dataclass
+class Arg()
+```
+
+Field for defining the CLI argument in the decorator.
+
+<a id="yasbd._vendor.radicli.util.ArgparseArg"></a>
+
+## ArgparseArg Objects
+
+```python
+@dataclass
+class ArgparseArg()
+```
+
+Internal argument dataclass defining values passed to argparse.
+
+<a id="yasbd._vendor.radicli.util.ArgparseArg.to_argparse"></a>
+
+#### to\_argparse
+
+```python
+def to_argparse() -> tuple[list[str], dict[str, Any]]
+```
+
+Helper method to generate args and kwargs for Parser.add_argument.
+
+<a id="yasbd._vendor.radicli.util.ArgparseArg.to_static_json"></a>
+
+#### to\_static\_json
+
+```python
+def to_static_json() -> StaticArg
+```
+
+Convert the argument to a JSON-serializable dict.
+
+<a id="yasbd._vendor.radicli.util.ArgparseArg.from_static_json"></a>
+
+#### from\_static\_json
+
+```python
+@classmethod
+def from_static_json(
+    cls, data: StaticArg, converters: ConvertersType = SimpleFrozenDict()
+) -> "ArgparseArg"
+```
+
+Initialize the static argument from a JSON-serializable dict.
+
+<a id="yasbd._vendor.radicli.util.get_arg"></a>
+
+#### get\_arg
+
+```python
+def get_arg(param: str,
+            orig_arg: Arg,
+            param_type: Any,
+            *,
+            orig_type: ArgTypeType | str = None,
+            default: Any | None = DEFAULT_PLACEHOLDER,
+            get_converter: Callable[[type], ConverterType | None]
+            | None = None,
+            has_converter: bool = False,
+            skip_resolve: bool = False) -> ArgparseArg
+```
+
+Generate an argument to add to argparse and interpret types if possible.
+
+<a id="yasbd._vendor.radicli.util.find_base_type"></a>
+
+#### find\_base\_type
+
+```python
+def find_base_type(
+        args: Iterable[Any],
+        default_type: Callable[[str], Any] = str) -> Callable[[str], Any]
+```
+
+Check a list of types for the next available basic type, e.g. str.
+
+<a id="yasbd._vendor.radicli.util.stringify_type"></a>
+
+#### stringify\_type
+
+```python
+def stringify_type(arg_type: Any) -> str | None
+```
+
+Get a pretty-printed string for a type.
+
+<a id="yasbd._vendor.radicli.util.format_type"></a>
+
+#### format\_type
+
+```python
+def format_type(arg_type: Any) -> str | None
+```
+
+Get a pretty-printed string for a type.
+
+<a id="yasbd._vendor.radicli.util.expand_error_subclasses"></a>
+
+#### expand\_error\_subclasses
+
+```python
+def expand_error_subclasses(
+    errors: dict[type[Exception], ErrorHandlerType]
+) -> dict[type[Exception], ErrorHandlerType]
+```
+
+Map subclasses of errors to their parent's handler.
 
 <a id="yasbd.boundary_detector"></a>
 
@@ -442,30 +948,113 @@ class HookError(YasbdError, RuntimeError)
 
 Raised when a post-processing hook fails or leaves invalid boundaries.
 
-<a id="yasbd"></a>
+<a id="yasbd.rules"></a>
 
-# yasbd
+# yasbd.rules
 
-<a id="yasbd.register_spacy_component"></a>
+<a id="yasbd.rules.load_external_lang_packs"></a>
 
-#### register\_spacy\_component
+#### load\_external\_lang\_packs
 
 ```python
-def register_spacy_component()
+def load_external_lang_packs(names: list[str],
+                             *,
+                             verbose: bool = False) -> dict
 ```
 
-Register the yasbd spaCy pipeline component on demand.
+Import and validate external language pack modules.
 
-Call this to add the ``yasbd`` component factory to spaCy's registry.
-Requires spaCy v3+ to be installed.
+Each module must expose a ``PROFILES`` list of ``Rules`` subclasses. Each
+profile may declare an optional class-level ``LANG`` attribute (a non-empty
+``str`` without leading or trailing whitespace, normalized to lowercase).
+When ``LANG`` is omitted or ``None``, the language code falls back to
+``profile.__name__.removesuffix("Rules").lower()``. Subclasses inherit
+``LANG`` unless they override it or explicitly set ``LANG = None`` to
+restore class-name fallback.
 
-Examples
---------
->>> import spacy
->>> from yasbd import register_spacy_component
->>> register_spacy_component()
->>> nlp = spacy.blank("en")
->>> nlp.add_pipe("yasbd", first=True, config={"lang": "en"})
+Caution:
+This function imports arbitrary Python modules by name. Only load lang
+packs from sources you trust — an untrusted module can execute
+arbitrary code at import time.
+
+**Arguments**:
+
+- `names` - Module names resolvable from the Python path
+  (e.g. ``["yasbd_indic", "yasbd_legal"]``).
+- `verbose` - Enable verbose logging.
+  
+
+**Returns**:
+
+  Dict of ``{lang_code: (pack_name, Rules_class)}`` entries.
+  
+
+**Raises**:
+
+- `LangPackError` - If a language pack module cannot be imported, has no
+  ``PROFILES`` list, or contains an invalid profile.
+
+<a id="yasbd.rules.SUPPORTED_LANGUAGES"></a>
+
+#### SUPPORTED\_LANGUAGES
+
+Immutable tuple of ``auto`` followed by the sorted built-in language codes.
+
+<a id="yasbd.rules.get_supported_langs"></a>
+
+#### get\_supported\_langs
+
+```python
+def get_supported_langs() -> list[str]
+```
+
+Return a new list of supported language codes for compatibility.
+
+Use ``yasbd.SUPPORTED_LANGUAGES`` for read-only access or
+``list(yasbd.SUPPORTED_LANGUAGES)`` for a mutable copy. External language
+packs are registered separately for each detector.
+
+**Returns**:
+
+  A fresh list with ``auto`` first, then the sorted built-in language codes.
+  
+
+**Warns**:
+
+- `DeprecationWarning` - On the first call. This function will be removed
+  in a future major release.
+
+<a id="yasbd.rules.load_rule"></a>
+
+#### load\_rule
+
+```python
+def load_rule(lang: str,
+              *,
+              ext_registry: dict,
+              verbose: bool = False) -> Rules
+```
+
+Import and instantiate the rule module for *lang*.
+
+Checks *ext_registry* first; falls back to the built-in rules directory.
+
+**Arguments**:
+
+- `lang` - Language code (e.g. ``"en"``, ``"fr"``).
+- `ext_registry` - Dict of ``{lang_code: (pack_name, Rules_class)}``
+  entries to check before built-in rules.
+- `verbose` - Enable verbose logging.
+  
+
+**Returns**:
+
+  The instantiated rule object.
+  
+
+**Raises**:
+
+- `UnsupportedLanguageError` - If no rule module exists for *lang*.
 
 <a id="yasbd.rules.af"></a>
 
@@ -611,114 +1200,6 @@ quote/paren spans, list markers).
 
 # yasbd.rules.id
 
-<a id="yasbd.rules"></a>
-
-# yasbd.rules
-
-<a id="yasbd.rules.load_external_lang_packs"></a>
-
-#### load\_external\_lang\_packs
-
-```python
-def load_external_lang_packs(names: list[str],
-                             *,
-                             verbose: bool = False) -> dict
-```
-
-Import and validate external language pack modules.
-
-Each module must expose a ``PROFILES`` list of ``Rules`` subclasses. Each
-profile may declare an optional class-level ``LANG`` attribute (a non-empty
-``str`` without leading or trailing whitespace, normalized to lowercase).
-When ``LANG`` is omitted or ``None``, the language code falls back to
-``profile.__name__.removesuffix("Rules").lower()``. Subclasses inherit
-``LANG`` unless they override it or explicitly set ``LANG = None`` to
-restore class-name fallback.
-
-Caution:
-This function imports arbitrary Python modules by name. Only load lang
-packs from sources you trust — an untrusted module can execute
-arbitrary code at import time.
-
-**Arguments**:
-
-- `names` - Module names resolvable from the Python path
-  (e.g. ``["yasbd_indic", "yasbd_legal"]``).
-- `verbose` - Enable verbose logging.
-  
-
-**Returns**:
-
-  Dict of ``{lang_code: (pack_name, Rules_class)}`` entries.
-  
-
-**Raises**:
-
-- `LangPackError` - If a language pack module cannot be imported, has no
-  ``PROFILES`` list, or contains an invalid profile.
-
-<a id="yasbd.rules.SUPPORTED_LANGUAGES"></a>
-
-#### SUPPORTED\_LANGUAGES
-
-Immutable tuple of ``auto`` followed by the sorted built-in language codes.
-
-<a id="yasbd.rules.get_supported_langs"></a>
-
-#### get\_supported\_langs
-
-```python
-def get_supported_langs() -> list[str]
-```
-
-Return a new list of supported language codes for compatibility.
-
-Use ``yasbd.SUPPORTED_LANGUAGES`` for read-only access or
-``list(yasbd.SUPPORTED_LANGUAGES)`` for a mutable copy. External language
-packs are registered separately for each detector.
-
-**Returns**:
-
-  A fresh list with ``auto`` first, then the sorted built-in language codes.
-
-
-**Warns**:
-
-- `DeprecationWarning` - On the first call. This function will be removed
-  in a future major release.
-
-<a id="yasbd.rules.load_rule"></a>
-
-#### load\_rule
-
-```python
-def load_rule(lang: str,
-              *,
-              ext_registry: dict,
-              verbose: bool = False) -> Rules
-```
-
-Import and instantiate the rule module for *lang*.
-
-Checks *ext_registry* first; falls back to the built-in rules directory.
-
-**Arguments**:
-
-- `lang` - Language code (e.g. ``"en"``, ``"fr"``).
-- `ext_registry` - Dict of ``{lang_code: (pack_name, Rules_class)}``
-  entries to check before built-in rules.
-- `verbose` - Enable verbose logging.
-  
-
-**Returns**:
-
-  The instantiated rule object.
-  
-
-**Raises**:
-
-- `UnsupportedLanguageError` - If no rule module exists for *lang*.
-
 <a id="yasbd.rules.it"></a>
 
 # yasbd.rules.it
@@ -807,6 +1288,10 @@ Checks *ext_registry* first; falls back to the built-in rules directory.
 
 # yasbd.rules.zh
 
+<a id="yasbd.utils"></a>
+
+# yasbd.utils
+
 <a id="yasbd.utils.cleaner"></a>
 
 # yasbd.utils.cleaner
@@ -881,10 +1366,6 @@ Implements the iterator protocol. Yields cleaned paragraph strings.
 - `extra_steps` - Optional user-defined cleaning functions, run after built-in steps.
   Each function must accept and return ``str``.
 - `verbose` - Enable verbose logging.
-
-<a id="yasbd.utils"></a>
-
-# yasbd.utils
 
 <a id="yasbd.utils.input_validator"></a>
 
