@@ -1,3 +1,5 @@
+import re
+
 from yasbd.rules.base import CJK, Rules
 
 
@@ -22,7 +24,7 @@ class KoRules(CJK, Rules):
         "하지만", "그러나", "그렇지만", "그리고", "그러면", "그럼", "그래서",
         "그러니까", "그녀석", "게다가", "더구나", "반면에", "한편", "결국",
         "따라서", "그러므로", "한편으로는", "또한", "마지막으로", "처음에",
-        "다음에", "먼저", "우선", "사실", "솔직히", "아무튼", "어쨌든",
+        "다음에", "먼저", "우선", "사실", "솔직히", "아무튼", "어쨌든", "다음",
     }
 
     POST_QUOTATIVE_PARTICLES = {
@@ -35,4 +37,17 @@ class KoRules(CJK, Rules):
         # Clausal extensions
         "하며", "하면서", "라고는", "고는",
     }
-# fmt: on
+
+    # fmt: on
+    @classmethod
+    def _compile_regex_dynamically(cls):
+        """Override base regex compilation to handle dotted dates."""
+        super()._compile_regex_dynamically()
+
+        cls.MID_SENTENCE_FINDER_LST.append(
+            re.compile(rf"""
+                (?:\s+\d{{2}}\.){{2}}
+                (?!\s+{cls.COMMON_STARTERS_PATTERN})
+                """, re.X
+            )
+        )

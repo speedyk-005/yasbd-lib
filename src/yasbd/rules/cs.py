@@ -1,3 +1,5 @@
+import re
+
 from yasbd.rules.base import Rules
 
 
@@ -90,4 +92,16 @@ class CsRules(Rules):
         "Čí", "Odkud", "Kam", "Čím",
     }
 
-# fmt: on
+    # fmt: on
+    @classmethod
+    def _compile_regex_dynamically(cls):
+        """Override base regex compilation to handle dotted dates."""
+        super()._compile_regex_dynamically()
+
+        cls.MID_SENTENCE_FINDER_LST.append(
+            re.compile(rf"""
+                \d{{2}}\.\s+\d{{4}}\.
+                (?!\s+{cls.COMMON_STARTERS_PATTERN})
+                """, re.X
+            )
+        )

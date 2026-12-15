@@ -283,9 +283,10 @@ class Rules:
             re2.compile(rf"(?<!\d\s*)\b(?i:{cls.TITLE_ABBRVS_PATTERN}){cls.DOTS_PATTERN}"),
 
             # Inline abbreviations, except uppercase units after a number (e.g., 0.5 V.).
-            re2.compile(
-               rf"\b(?i:{build_optimized_pattern(cls.INLINE_ONLY_ABBRVS)}){cls.DOTS_PATTERN}"
-               rf"(?<!\d\.?\s+\p{{Lu}}{cls.DOTS_PATTERN})"
+            re2.compile(rf"""
+               \b(?i:{build_optimized_pattern(cls.INLINE_ONLY_ABBRVS)}){cls.DOTS_PATTERN}
+               (?<!\d\.?\s+\p{{Lu}}{cls.DOTS_PATTERN})
+               """, re2.X
             ),
 
             # References abbrv + number/letter/bracket (e.g., p. 55, app. A, et al. [2004])
@@ -337,7 +338,10 @@ class Rules:
                 )
                 (?:[\dIVXLCDM]+{cls.DOTS_PATTERN}){{1,3}}
                 """, re.M | re.X
-            )
+            ),
+
+            # Dot-separated numeric dates and sequences
+            re.compile(r"\b\d{1,6}\.(?=\s+\d)"),
         ]
 
         # https://regex101.com/r/EGkRU8/8
