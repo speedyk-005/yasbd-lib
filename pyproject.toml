@@ -57,8 +57,8 @@ dependencies = [
 
 [project.optional-dependencies]
 dev = [
-  "pytest>=8.3.5",
-  "pytest-cov>=6.2.1",
+  "pytest>=9.2.0",
+  "pytest-cov>=7.1.0",
   "pre-commit>=4.4.0",
   "pydoc-markdown>=4.8.0,<5.0",
   "ruff>=0.17.7",
