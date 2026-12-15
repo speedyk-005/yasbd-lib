@@ -262,6 +262,7 @@ class Rules:
                 # common sentence starter, Space+Upper or unicase letter
                 {cls.TERMINATORS_PATTERN}
                 (?=
+                    \s+(?i:{cls.COMMON_STARTERS_PATTERN})(?:'|\b)|
                     \s*[\n\p{{Lo}}]|
                     \s+(?:[^\p{{Ll}}&\p{{Emoji_Presentation}}])
                 )|
