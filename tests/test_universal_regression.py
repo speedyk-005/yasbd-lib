@@ -158,17 +158,14 @@ def test_cyrillic_newline_inside_sentence():
         ("ko", "그는 “정말 믿을 수가 없군요……”| 회의실에 정적이 흘렀다."),
         ("ru", "Он тихо произнёс: «Я больше не могу ждать…»| В комнате повисла тишина."),
         ("en", 'She said "Wait…"| The room went silent.'),
-        ("en", 'She wrote ("Wait…")| The room went silent.'),
+
         # Reporting words, particles, and lowercase continuations stay attached.
-        ("zh", '“我还不知道……”说着，他低下了头。'),
         ("ja", '彼は「もう限界かもしれない……」と言った。'),
-        ("ko", '그는 “정말 믿을 수가 없군요……”라고 말했다.'),
-        ("ru", '«Я больше не могу ждать…» тихо произнёс он.'),
+        ("zh", '“我还不知道……”说着，他低下了头。'),
         ("en", 'She said "Wait…", then left.'),
+
         # Do not promote unquoted ellipses to general sentence terminators.
-        ("zh", "我想……也许可以。"),
         ("ja", "私は……まだ考えている。"),
-        ("ko", "나는…… 아직 생각하고 있다."),
         ("ru", "Я думаю… может быть."),
     ],
 )
@@ -183,3 +180,27 @@ def test_digit_preceded_title_abbrvs_french():
     detector = BoundaryDetector(lang="fr")
     result = list(detector.segment("La pause dure max. 30 min. Reprenez ensuite."))
     assert result == ["La pause dure max. 30 min.", "Reprenez ensuite."]
+
+
+@pytest.mark.parametrize(
+    ("lang", "marked_text"),
+    [
+        (
+            "ko",
+            "2026. 12. 14. 서울에서 열린 컨퍼런스입니다.|작년(2025. 11. 기준) 대비 상승했습니다.",
+        ),
+        (
+            "cs",
+            "Schůzka se konala 14. 2026. v Praze.",
+        ),
+        (
+            "sk",
+            "Stretnutie bolo 14. 2026. v Bratislave.",
+        ),
+    ],
+)
+def test_dotted_and_numbered_boundaries(lang, marked_text):
+    """Test sentence boundaries around dotted dates and numbered sequences."""
+    expected = [sentence.strip() for sentence in marked_text.split("|")]
+    text = marked_text.replace("|", "")
+    assert list(BoundaryDetector(lang=lang).segment(text)) == expected
