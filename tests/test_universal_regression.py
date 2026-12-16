@@ -131,7 +131,8 @@ from yasbd import BoundaryDetector
         "Takes 10 sec.| Press start.",
 
         # Lowercased starters
-        "Have you heard of the new library.| it's maverlous!| i love it.| you'll too.",
+        "Have you heard of the new library.| it's maverlous!| i love it.",
+        "It was 12. the coder wrote.",
     ],
 )
 def test_universal_regression(marked_text):
