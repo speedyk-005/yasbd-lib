@@ -22,6 +22,10 @@ from yasbd import BoundaryDetector
         "12. The first item.\n|13. The second item.",
         "    A12. The first item.\n|    B13. The second item.",
 
+        # Multi-letter Roman numeral vertical list items
+        "II. The Red-Headed League\n|III. A Case of Identity",
+        "XII. The Adventure of the Copper Beeches\n|XIII. The Final Problem",
+
         # CORP_ENTITY_ABBRVS must use word boundary
         "Kid!| Don't buy tobacco.| Alright!",
 

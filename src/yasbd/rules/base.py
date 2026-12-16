@@ -166,6 +166,7 @@ class Rules:
             (?:
                 (?:
                     \p{{L}}\p{{N}}{{0,2}}|
+                    [IVXLCDM]{{2,5}}|
                     \p{{N}}{{1,4}}
                 )
                 (?:{DOT_LIKE_PATTERN}|\))
@@ -232,7 +233,7 @@ class Rules:
                 [-*+]|      #  Markdown style list
 
                 # Numbered/alphabetical list
-                (?:\d{{1,2}}|[a-eA-Eα-εΑ-Εа-еА-Е])
+                (?:\d{{1,2}}|[a-eA-Eα-εΑ-Εа-еА-ЕIVXLM])
                 (?:{cls.DOT_LIKE_PATTERN}|\)){{1,2}}
             )
 
