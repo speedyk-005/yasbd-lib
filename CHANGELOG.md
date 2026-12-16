@@ -13,6 +13,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **Adjacent CJK quotes** ([#463](https://github.com/speedyk-005/yasbd-lib/pull/463)): Restore sentence boundaries between back-to-back quoted dialogue such as `「...？」「...。」` by treating only actual bracket characters — not every `\p{Ps}` opener — as continuations after a closing quote or parenthesis.
 - **Multi-letter Roman numeral lists** ([#464](https://github.com/speedyk-005/yasbd-lib/pull/464)): Keep vertical list markers such as `II.`, `III.`, and `XII.` attached to their item titles instead of splitting after the marker.
 
+### Changed
+
+- **Benchmark refresh** ([#465](https://github.com/speedyk-005/yasbd-lib/pull/465)): Expanded golden benchmark from 102 to 112 English edge cases; updated all library verdicts, sentence counts, and warm timings in the accuracy tables; refreshed URLs.
+
 ## [1.1.0] - 2026-12-15
 
 ### Added
