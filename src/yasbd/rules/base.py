@@ -258,8 +258,12 @@ class Rules:
                 # Emoji after terminator + uppercase, or emoji + common starter
                 {cls.TERMINATORS_PATTERN}\s*\p{{Emoji_Presentation}}+|
 
-                # Split after any terminators followed by a newline,
-                # common sentence starter, Space+Upper or unicase letter
+                # Split after a terminator followed by a common lowercased starter
+                \b\p{{Ll}}{{3,9}}[.!?]
+                (?=\s+{cls.COMMON_STARTERS_PATTERN.lower()}(?:'|\b))|
+
+                # Split after any terminators followed by a newline or
+                # Space+Upper or unicase letter
                 {cls.TERMINATORS_PATTERN}
                 (?=
                     \s*[\n\p{{Lo}}]|
@@ -292,7 +296,13 @@ class Rules:
             # References abbrv + number/letter/bracket (e.g., p. 55, app. A, et al. [2004])
             re2.compile(rf"""
                 \b(?i:{build_optimized_pattern(cls.REFERENCE_ABBRVS)}){cls.DOTS_PATTERN}
-                (?=\s+(?:\(|\[|\p{{Lu}}\b|\p{{Lu}}\p{{N}}+\p{{Ll}}?\b|\p{{N}}|[IVXLCDM]{{1,5}}\b))
+                (?=\s+(?:
+                    [\p{{N}}\p{{Ll}}]|
+                    [\[(]|
+                    \p{{Lu}}\b|
+                    \p{{Lu}}\p{{N}}+\p{{Ll}}?\b|
+                    [IVXLCDM]{{1,5}}\b
+                ))
                 """, re2.X
             ),
 

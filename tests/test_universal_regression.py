@@ -129,6 +129,10 @@ from yasbd import BoundaryDetector
         # Digit-preceded time units matching TITLE_ABBRVS (fix for #434)
         "Wait 5 min.| Then stir.",
         "Takes 10 sec.| Press start.",
+
+        # Lowercased starters
+        "Have you heard of the new library.| it's maverlous!| i love it.",
+        "It was 12. the coder wrote.",
     ],
 )
 def test_universal_regression(marked_text):
