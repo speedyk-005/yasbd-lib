@@ -366,7 +366,7 @@ class Rules:
             )
             (?!  # NOT followed by any continuation markers, punctuation, or space+lowercase
                 \s*(?:
-                    [\p{{Po}}\p{{Ll}}\p{{Pe}}\p{{Ps}}]|
+                    [\p{{Po}}\p{{Ll}}\p{{Pe}}(\[（［{{]|
                     \p{{Pd}}\s*\p{{Ll}}|
                     (?:{_quotative_pattern})
                 )
