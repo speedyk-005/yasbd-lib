@@ -10,6 +10,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Fixed
 
 - **Lowercased common starters** ([#461](https://github.com/speedyk-005/yasbd-lib/pull/461)): Split sentences when terminal punctuation is followed by a lowercased common sentence starter (e.g., `"I am good. you are too?"`).
+- **Adjacent CJK quotes** ([#463](https://github.com/speedyk-005/yasbd-lib/pull/463)): Restore sentence boundaries between back-to-back quoted dialogue such as `「...？」「...。」` by treating only actual bracket characters — not every `\p{Ps}` opener — as continuations after a closing quote or parenthesis.
 
 ## [1.1.0] - 2026-12-15
 
