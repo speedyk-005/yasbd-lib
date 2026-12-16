@@ -1,19 +1,19 @@
 # Benchmarks
 
-_Last updated: 2026-10-04_
+_Last updated: 2026-12-16_
 
 So you want to know how yasbd stacks up against the competition? Fair enough. Here are the contenders:
 
 | Library | Version | About | Source |
 |---|---|---|---|
 | pysbd | 0.3.4 | Rule-based, 23 langs, EMNLP 2020 paper. The incumbent yasbd was built to fix. | [GitHub](https://github.com/nipunsadvilkar/pySBD) / [pypi](https://pypi.org/project/pysbd/) |
-| sentencex | 1.0.32 | Rust core + Python bindings, ~300 langs. Opinionated: prefer no split over wrong split. | [GitHub](https://github.com/wikimedia/sentencex) / [pypi](https://pypi.org/project/sentencex/) |
+| sentencex | 1.0.39 | Rust core + Python bindings, ~300 langs. Opinionated: prefer no split over wrong split. | [GitHub](https://github.com/wikimedia/sentencex) / [pypi](https://pypi.org/project/sentencex/) |
 | sentsplit | 1.0.8 | CRF model + regex hybrid, 12 langs. Trainable custom models. Heavier. | [GitHub](https://github.com/zaemyung/sentsplit) / [pypi](https://pypi.org/project/sentsplit/) |
 | nupunkt | 0.8.0 | Zero deps, legal-text optimized. Claims 91.1% precision at 10M chars/sec. ~12 langs. | [GitHub](https://github.com/alea-institute/nupunkt) / [pypi](https://pypi.org/project/nupunkt/) |
 | blingfire | 0.1.8 | Microsoft C++ FSM + Python bindings. Language agnostic. | [GitHub](https://github.com/microsoft/BlingFire) / [pypi](https://pypi.org/project/blingfire/) |
 | sentence-splitter | 1.4 | Heuristic algorithm from Europarl (Koehn/Schroeder). Archived 2025. | [GitHub](https://github.com/mediacloud/sentence-splitter) / [pypi](https://pypi.org/project/sentence-splitter/) |
-| spaCy-sentencizer | 3.8.16 | Rule-based pipeline component, 75+ langs. No dependency parser needed. | [GitHub](https://github.com/explosion/spaCy/blob/master/spacy/pipeline/sentencizer.pyx) / [pypi](https://pypi.org/project/spacy/) |
-| yasbd | 1.0.1 | Pure Python, 39 langs. Pointer-based SBD with pysbd adapter. | *(this repo)* |
+| spaCy-sentencizer | 3.8.21 | Rule-based pipeline component, 75+ langs. No dependency parser needed. | [GitHub](https://github.com/explosion/spaCy/blob/master/spacy/pipeline/sentencizer.pyx) / [pypi](https://pypi.org/project/spacy/) |
+| yasbd | 1.1.1 | Pure Python, 39 langs. Pointer-based SBD with pysbd adapter. | *(this repo)* |
 
 Versions are the ones these numbers were measured against and are pinned in the `bench` extra of `pyproject.toml`.
 
@@ -64,29 +64,29 @@ Real-world performance on full-length books via [`bench_books.py`](https://githu
 
 | Library | Cold (ms) | Warm (ms) | Sentences |
 |---|---|---|---|
-| blingfire | 11.0 | 9.5 | 676 |
-| nupunkt | 19.8 | 9.0 | 1362 |
-| pysbd | 1146.0 | 1180.3 | 3378 |
-| sentence-splitter | 468.3 | 470.4 | 3960 |
-| sentencex | 5.0 | 4.6 | 2014 |
-| sentsplit | 2415.0 | 2326.5 | 4170 |
-| spacy-sentencizer | 645.2 | 366.3 | 1622 |
-| yasbd | 386.1 | 340.2 | 1453 |
+| blingfire | 14.6 | 13.1 | 676 |
+| nupunkt | 44.2 | 9.0 | 1362 |
+| pysbd | 1316.7 | 1367.7 | 3378 |
+| sentence-splitter | 365.3 | 370.5 | 3960 |
+| sentencex | 6.5 | 3.0 | 2014 |
+| sentsplit | 1610.5 | 2266.1 | 4170 |
+| spacy-sentencizer | 864.2 | 398.5 | 1622 |
+| yasbd | 796.6 | 371.1 | 1447 |
 
 ### Adventures of Sherlock Holmes (593,911 chars)
 
 | Library | Cold (ms) | Warm (ms) | Sentences |
 |---|---|---|---|
-| blingfire | 47.6 | 43.9 | 5185 |
-| nupunkt | 49.5 | 50.2 | 6605 |
-| pysbd | 15452.3 | 15736.6 | 14501 |
-| sentence-splitter | 9475.5 | 9264.6 | 16269 |
-| sentencex | 20.1 | 20.7 | 7142 |
-| sentsplit | 9940.8 | 9197.0 | 15961 |
-| spacy-sentencizer | 1670.4 | 1194.1 | 6900 |
-| yasbd | 1857.2 | 1454.5 | 5981 |
+| blingfire | 50.4 | 46.4 | 5185 |
+| nupunkt | 186.5 | 49.1 | 6605 |
+| pysbd | 16979.0 | 16284.7 | 14501 |
+| sentence-splitter | 10360.7 | 10238.5 | 16269 |
+| sentencex | 13.7 | 11.6 | 7142 |
+| sentsplit | 8410.9 | 9484.0 | 15961 |
+| spacy-sentencizer | 1696.5 | 1401.7 | 6900 |
+| yasbd | 1476.4 | 1484.2 | 5983 |
 
-> **Runtime:** ~4 min 15 sec on a single machine (8 segmenters × 2 books).
+> **Runtime:** ~4 min 30 sec on a single machine (8 segmenters × 2 books).
 
 <p align="center">
   <img src="bench.png" alt="SBD Benchmark Performance" width="800"/>
@@ -1832,7 +1832,7 @@ The meeting is at 2 p.m. Mwen pral vini.
 
 ### The cold-start caveat: nupunkt
 
-Warm runtime is competitive (0.03-2.93ms), often beating yasbd. Cold start is ~2.6s on first use (Alice in Wonderland), but subsequent cold starts in the same process are much faster (~158ms on Sherlock Holmes due to caching). Zero CJK support. Splits inside Spanish quotes. Not practical for dynamic workloads.
+Warm runtime is competitive (9.0-49.1ms), often beating yasbd. Cold start is ~44ms on Alice in Wonderland and ~187ms on Sherlock Holmes in this run. Zero CJK support. Splits inside Spanish quotes. Not practical for dynamic workloads.
 
 ### The poor performers: pysbd & sentsplit
 
