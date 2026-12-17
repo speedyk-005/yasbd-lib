@@ -298,6 +298,14 @@ GOLDEN_EN_RULES_TEST_CASES = [
         "...noise levels, etc. (Woo et al., 2024), and more.",
         ["...noise levels, etc. (Woo et al., 2024), and more."],
     ),
+    (
+        "As shown in Figs. S3, S16b and S2, all membranes passed.",
+        ["As shown in Figs. S3, S16b and S2, all membranes passed."],
+    ),
+    (
+        "Decoder-only v.s. Encoder-only. Next sentence.",
+        ["Decoder-only v.s. Encoder-only.", "Next sentence."],
+    ),
 
     # Scientific units
     (
@@ -307,6 +315,20 @@ GOLDEN_EN_RULES_TEST_CASES = [
     (
         "The frequency was 20 MHz. The receiver locked.",
         ["The frequency was 20 MHz.", "The receiver locked."],
+    ),
+    (
+        "The voltage was 0.5 V. The current reached 2.5 A. This exceeded expectations.",
+        ["The voltage was 0.5 V.", "The current reached 2.5 A.", "This exceeded expectations.",],
+    ),
+
+    # Adjacent parentheticals and nested closing delimiters (fix for #375)
+    (
+        "Anomaly Transformer (A.T.) (Xu et al., 2022), MEMTO (Song et al., 2024).",
+        ["Anomaly Transformer (A.T.) (Xu et al., 2022), MEMTO (Song et al., 2024)."],
+    ),
+    (
+        'He wrote, ("Really?") I answered "Are you serious?".',
+        ['He wrote, ("Really?")', 'I answered "Are you serious?".'],
     ),
 
     # Contiguous terminators
@@ -385,6 +407,10 @@ GOLDEN_EN_RULES_TEST_CASES = [
         'He said: "First sentence. Second sentence." Then done.',
         ['He said: "First sentence. Second sentence."', "Then done."],
     ),
+    (
+        "She replied `sure.` Then he said ``okay.`` She replied ''OK?'' They both smiled.",
+        ["She replied `sure.`", "Then he said ``okay.``", "She replied ''OK?''", "They both smiled."],
+    ),
 
     # Ellipsis
     (
@@ -421,6 +447,16 @@ GOLDEN_EN_RULES_TEST_CASES = [
         "You are going to the store, and so am I. We can go together.",
         ["You are going to the store, and so am I.", "We can go together."],
     ),
+    (
+        "Note. The file is ready.",
+        ["Note.", "The file is ready."],
+    ),
+
+    # Abbreviations heavy
+    (
+        "Authors: N. Ko, Y. B. Go, S. B. Choi, E. Choi, A. Yazaydin, B. Lee, C. Chen wrote it.",
+        ["Authors: N. Ko, Y. B. Go, S. B. Choi, E. Choi, A. Yazaydin, B. Lee, C. Chen wrote it."],
+    ),
 
     # Mixed language
     (
@@ -446,7 +482,15 @@ GOLDEN_EN_RULES_TEST_CASES = [
         ["### 1. The Regex Breakdown", "### 2. Metric Interpretation"],
     ),
     (
+        "Have you heard of the new library. it's maverlous! i love it. you'll love it too.",
+        ["Have you heard of the new library.", "it's maverlous!", "i love it.", "you'll love it too."],
+    ),
+    (
         "I don't know why he mentioned that ref. It was clearly fake.",
         ["I don't know why he mentioned that ref.", "It was clearly fake."],
+    ),
+    (
+        "a. Alpha b. Betha c. Gamma",
+        ["a. Alpha", "b. Betha", "c. Gamma"],
     ),
 ]
