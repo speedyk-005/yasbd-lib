@@ -160,8 +160,9 @@ def get_supported_langs() -> list[str]:
         _warned_about_get_supported_langs = True
     if first_call:
         warnings.warn(
-            "get_supported_langs() returns a list copy and will be removed in a "
-            "future major release. Use SUPPORTED_LANGUAGES for immutable access.",
+            "get_supported_langs() returns a list copy (since v1.1.0) "
+            "and will be removed in a future major release. "
+            "Use SUPPORTED_LANGUAGES for immutable access.",
             DeprecationWarning,
             stacklevel=2,
         )
