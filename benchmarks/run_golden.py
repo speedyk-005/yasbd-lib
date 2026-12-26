@@ -1,3 +1,6 @@
+import tarfile
+from pathlib import Path
+
 from bench_utils import all_segmenters
 from EN_GOLDEN_DATA import GOLDEN_EN_RULES_TEST_CASES
 from rich import box
@@ -6,6 +9,16 @@ from rich.table import Table
 from scorer import evaluate_segmentation
 
 console = Console()
+
+BENCH_DIR = Path(__file__).resolve().parent
+PROJECT_ROOT = BENCH_DIR.parent
+GENIA_XML_PATH = BENCH_DIR / "genia_abstract.xml"
+GENIA_TAR_NAME = "GENIAcorpus3.02.tgz"
+GENIA_TAR_MEMBER = "GENIA_term_3.02/GENIAcorpus3.02.xml"
+GENIA_URL = (
+    "https://www.nactem.ac.uk/GENIA/current/GENIA-corpus/Term/"
+    "GENIAcorpus3.02.tgz"
+)
 
 
 def _score_color(pct: float) -> str:
@@ -121,6 +134,78 @@ def _build_summary_table(report, title, title_style):
     return table
 
 
+def _looks_like_genia_xml(path: Path) -> bool:
+    """Quick check that a file is a real GENIA XML corpus, not empty/HTML."""
+    try:
+        if path.stat().st_size == 0:
+            return False
+        with path.open("rb") as f:
+            head = f.read(4096)
+        return b"<article>" in head or b"<article " in head
+    except OSError:
+        return False
+
+
+def _extract_genia_tar(tar_path: Path) -> Path | None:
+    """Extract the GENIA XML from a local tarball into benchmarks/."""
+    tmp_path = GENIA_XML_PATH.with_name(GENIA_XML_PATH.name + ".tmp")
+    try:
+        with tarfile.open(tar_path, "r:gz") as tf:
+            member = tf.getmember(GENIA_TAR_MEMBER)
+            source = tf.extractfile(member)
+            if source is None:
+                raise KeyError(f"{GENIA_TAR_MEMBER} is not a regular file")
+            with tmp_path.open("wb") as dest:
+                dest.write(source.read())
+        tmp_path.replace(GENIA_XML_PATH)
+        if not _looks_like_genia_xml(GENIA_XML_PATH):
+            raise OSError("extracted file does not look like the GENIA XML corpus")
+        return GENIA_XML_PATH
+    except (tarfile.TarError, KeyError, OSError) as exc:
+        console.print(
+            f"[bold red]Could not extract GENIA corpus from "
+            f"{tar_path}: {exc}[/bold red]"
+        )
+        return None
+    finally:
+        tmp_path.unlink(missing_ok=True)
+
+
+def _resolve_genia_corpus() -> Path | None:
+    """Return the extracted GENIA XML, extracting a local tarball if needed."""
+    if GENIA_XML_PATH.is_file() and _looks_like_genia_xml(GENIA_XML_PATH):
+        return GENIA_XML_PATH
+
+    for tar_path in (BENCH_DIR / GENIA_TAR_NAME, PROJECT_ROOT / GENIA_TAR_NAME):
+        if tar_path.is_file():
+            console.print(f"[italic]Extracting GENIA corpus from {tar_path}...[/italic]")
+            extracted = _extract_genia_tar(tar_path)
+            if extracted is not None:
+                return extracted
+
+    return None
+
+
+def _print_genia_setup_hint() -> None:
+    """Explain how to obtain the optional GENIA corpus."""
+    console.print(
+        "[yellow]GENIA Corpus Evaluation skipped: "
+        f"{GENIA_XML_PATH} not found.[/yellow]"
+    )
+    console.print("To enable it, download and extract the corpus:")
+    console.print(f"  curl -L -o {GENIA_TAR_NAME} {GENIA_URL}")
+    console.print(
+        "  tar -xzf GENIAcorpus3.02.tgz "
+        "GENIA_term_3.02/GENIAcorpus3.02.xml"
+    )
+    console.print(
+        "  mv GENIA_term_3.02/GENIAcorpus3.02.xml benchmarks/genia_abstract.xml"
+    )
+    console.print(
+        "Or keep GENIAcorpus3.02.tgz in the project root or benchmarks/ and rerun."
+    )
+
+
 def _load_genia_corpus(path: str):
     """Load GENIA abstract sentences from XML file.
 
@@ -173,27 +258,34 @@ def run_golden_tests():
 
     # ---- GENIA Corpus Evaluation (separate table, all segmenters) ----
     console.print("\n[bold]GENIA Corpus Evaluation[/bold]")
-    genia_path = "benchmarks/genia_abstract.xml"
-    try:
-        genia_articles = list(_load_genia_corpus(genia_path))
-        genia_cases = [
-            (" ".join(gold_sentences), gold_sentences)
-            for _, gold_sentences in genia_articles
-        ]
+    genia_path = _resolve_genia_corpus()
+    if genia_path is None:
+        _print_genia_setup_hint()
+    else:
+        try:
+            genia_articles = list(_load_genia_corpus(str(genia_path)))
+            if not genia_articles:
+                console.print(
+                    "[yellow]GENIA Corpus Evaluation skipped: no articles found in "
+                    f"{genia_path}.[/yellow]"
+                )
+                return
+            genia_cases = [
+                (" ".join(gold_sentences), gold_sentences)
+                for _, gold_sentences in genia_articles
+            ]
 
-        genia_report = []
-        for name, seg in sorted(segmenters.items()):
-            result = _evaluate_library(name, seg, genia_cases)
-            genia_report.append(result)
-            _print_result_line(name, result)
+            genia_report = []
+            for name, seg in sorted(segmenters.items()):
+                result = _evaluate_library(name, seg, genia_cases)
+                genia_report.append(result)
+                _print_result_line(name, result)
 
-        console.print(
-            _build_summary_table(genia_report, "GENIA Corpus Evaluation", "magenta")
-        )
-    except FileNotFoundError:
-        console.print(f"[italic]GENIA corpus not found: [/italic][bold]{genia_path}[/bold]")
-    except Exception as e:
-        console.print(f"[bold red]GENIA evaluation error: {e}[/bold red]")
+            console.print(
+                _build_summary_table(genia_report, "GENIA Corpus Evaluation", "magenta")
+            )
+        except Exception as e:
+            console.print(f"[bold red]GENIA evaluation error: {e}[/bold red]")
 
 
 if __name__ == "__main__":

@@ -233,3 +233,7 @@ skills-lock.json
 # Temporary working files
 issue.md
 pr.md
+
+# GENIA benchmark corpus (downloaded separately; see benchmarks/run_golden.py)
+GENIAcorpus3.02.tgz
+benchmarks/genia_abstract.xml
