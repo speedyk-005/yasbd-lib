@@ -17,6 +17,11 @@ def _score_color(pct: float) -> str:
 
 
 def _evaluate_segmenter(seg, cases):
+    """Evaluate a segmenter against golden test cases.
+
+    Returns a dict with:
+        passed, total, pct, failures, tp, fp, fn, precision, recall, f1
+    """
     passed = 0
     total = len(cases)
     failures = []
@@ -34,12 +39,32 @@ def _evaluate_segmenter(seg, cases):
         tp += counts["tp"]
         fp += counts["fp"]
         fn += counts["fn"]
-    return passed, total, failures, tp, fp, fn
+
+    pct = passed / total * 100 if total > 0 else 0.0
+    precision = tp / (tp + fp) if (tp + fp) > 0 else 0.0
+    recall = tp / (tp + fn) if (tp + fn) > 0 else 0.0
+    f1 = (
+        2 * (precision * recall) / (precision + recall)
+        if (precision + recall) > 0
+        else 0.0
+    )
+
+    return {
+        "passed": passed,
+        "total": total,
+        "pct": pct,
+        "failures": failures,
+        "tp": tp,
+        "fp": fp,
+        "fn": fn,
+        "precision": precision,
+        "recall": recall,
+        "f1": f1,
+    }
 
 
 def run_golden_tests():
-    """
-    Validate SBD libraries against golden test cases.
+    """Validate SBD libraries against golden test cases.
 
     For each segmenter, runs all golden test cases and reports:
     - Pass/fail count per library
@@ -48,41 +73,17 @@ def run_golden_tests():
 
     Golden tests are the authoritative source of truth for expected behavior.
     """
-    report: list[dict] = []
+    report = []
     segmenters = all_segmenters(lang="en")
 
     for name, seg in sorted(segmenters.items()):
-        passed, total, failures, tp, fp, fn = _evaluate_segmenter(
-            seg, GOLDEN_EN_RULES_TEST_CASES
-        )
-        pct = passed / total * 100
-        precision = tp / (tp + fp) if (tp + fp) > 0 else 0.0
-        recall = tp / (tp + fn) if (tp + fn) > 0 else 0.0
-        f1 = (
-            2 * (precision * recall) / (precision + recall)
-            if (precision + recall) > 0
-            else 0.0
-        )
-        report.append(
-            {
-                "name": name,
-                "passed": passed,
-                "total": total,
-                "pct": pct,
-                "precision": precision,
-                "recall": recall,
-                "f1": f1,
-                "tp": tp,
-                "fp": fp,
-                "fn": fn,
-                "failures": failures,
-            }
-        )
+        result = _evaluate_segmenter(seg, GOLDEN_EN_RULES_TEST_CASES)
+        report.append(result)
 
-        console.print(f"{name:20s} {passed:2d}/{total} ({pct:5.1f}%)", end="")
-        console.print(f"  P:{precision:5.1%} R:{recall:5.1%} F1:{f1:5.1%}", end="")
-        if failures:
-            shortest_failure = min(failures, key=lambda f: len(f[0]))
+        console.print(f"{name:20s} {result['passed']:2d}/{result['total']} ({result['pct']:5.1f}%)", end="")
+        console.print(f"  P:{result['precision']:5.1%} R:{result['recall']:5.1%} F1:{result['f1']:5.1%}", end="")
+        if result["failures"]:
+            shortest_failure = min(result["failures"], key=lambda f: len(f[0]))
             console.print(f"  worst: {shortest_failure[0][:60]!r}")
         else:
             console.print("  Perfect!")
