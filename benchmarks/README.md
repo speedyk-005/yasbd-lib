@@ -30,7 +30,7 @@ The format is simple: throw edge cases at each library. Does it split where it s
 
 Aggregate score across all 112 English edge cases in [`EN_GOLDEN_DATA.py`](https://github.com/speedyk-005/yasbd-lib/blob/main/benchmarks/EN_GOLDEN_DATA.py) via [`run_golden.py`](https://github.com/speedyk-005/yasbd-lib/blob/main/benchmarks/run_golden.py). Expanded from pysbd's original 48 to 112 cases: we removed biased/wrong expectations (like splitting mid-ellipsis or bad punctuation in dialog) and added cases for abbreviation chains, contiguous terminators, exclamation-safe words, academic citations, and more.
 
-The **Passed** column is a strict sentence-string equality check. Alongside it, we report boundary-level **Precision**, **Recall**, and **F1** computed by [`scorer.py`](https://github.com/speedyk-005/yasbd-lib/blob/main/benchmarks/scorer.py).
+The **Exact Match** column is a strict sentence-string equality check shown as passed/total (percentage). Alongside it, we report boundary-level **Precision**, **Recall**, and **F1** computed by [`scorer.py`](https://github.com/speedyk-005/yasbd-lib/blob/main/benchmarks/scorer.py).
 
 ### Boundary metric methodology
 
@@ -43,9 +43,9 @@ The **Passed** column is a strict sentence-string equality check. Alongside it, 
 
 All three are bounded `[0, 1]`; they fall back to `0.0` when no useful boundary signal exists (e.g. an empty gold).
 
-| Library | Passed | Precision | Recall | F1 |
+| Library | Exact Match | Precision | Recall | F1 |
 |---|---|---|---|---|
-| **yasbd** | 111/112 (99.1%) | 100.0% | 99.5% | 99.7% |
+| **yasbd** | 111/112 (99.1%) | **100.0%** | **99.5%** | **99.7%** |
 | pysbd | 89/112 (79.5%) | 89.7% | 92.6% | 91.1% |
 | blingfire | 88/112 (78.6%) | 86.6% | 89.4% | 88.0% |
 | sentencex | 87/112 (77.7%) | 87.6% | 90.4% | 89.0% |
@@ -60,9 +60,9 @@ yasbd achieves 111/112 (99.1%) with zero false positives. The only failing case 
 
 Evaluated on 2,000 biomedical abstracts from the GENIA corpus 3.02 (16,484 gold sentences) via [`run_golden.py`](https://github.com/speedyk-005/yasbd-lib/blob/main/benchmarks/run_golden.py). If `benchmarks/genia_abstract.xml` is missing, the script auto-extracts it from `GENIAcorpus3.02.tgz` in the project root or `benchmarks/`; otherwise it skips with setup instructions.
 
-| Library | Passed | Precision | Recall | F1 |
+| Library | Exact Match | Precision | Recall | F1 |
 |---|---|---|---|---|
-| sentencex | 1847/2000 (92.3%) | 99.2% | 98.9% | 99.0% |
+| sentencex | **1847/2000 (92.3%)** | 99.2% | 98.9% | 99.0% |
 | **yasbd** | 1834/2000 (91.7%) | **99.7%** | **99.0%** | **99.4%** |
 | blingfire | 1820/2000 (91.0%) | 99.7% | 98.9% | 99.3% |
 | pysbd | 1790/2000 (89.5%) | 98.7% | 98.8% | 98.8% |

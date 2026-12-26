@@ -89,7 +89,6 @@ def _build_summary_table(report, title, title_style):
     """Render a summary table sorted by accuracy (highest first)."""
     table = Table(title=title, box=box.ROUNDED, title_style=title_style)
     table.add_column("Library", style="cyan")
-    table.add_column("Passed", justify="right")
     table.add_column("Exact Match", justify="right")
     table.add_column("Precision", justify="right")
     table.add_column("Recall", justify="right")
@@ -105,8 +104,7 @@ def _build_summary_table(report, title, title_style):
         f1_color = _score_color(r["f1"] * 100)
         table.add_row(
             r["name"],
-            f"[{color}]{r['passed']:2d}/{r['total']}[/{color}]",
-            f"[{color}]{r['pct']:5.1f}%[/{color}]",
+            f"[{color}]{r['passed']}/{r['total']} ({r['pct']:.1f}%)[/{color}]",
             f"[{precision_color}]{r['precision']:5.1%}[/{precision_color}]",
             f"[{recall_color}]{r['recall']:5.1%}[/{recall_color}]",
             f"[{f1_color}]{r['f1']:5.1%}[/{f1_color}]",
