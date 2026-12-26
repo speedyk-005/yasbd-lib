@@ -68,7 +68,7 @@ dev = [
 
 bench = [
   "pysbd>=0.3.4,<0.4",
-  "sentencex>=1.0.39,<2.0",
+  "sentencex>=1.0.42,<2.0",
   "sentsplit>=1.0.8,<2.0; sys_platform != 'win32'",  # depends on deprecated pkg_resources — needs setuptools<81
   "nupunkt>=0.8.0,<0.9; python_version >= '3.11'",
   "blingfire>=0.1.8,<0.2",
