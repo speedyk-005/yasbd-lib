@@ -23,7 +23,7 @@ from rich.console import Console
 from rich.table import Table
 
 BOOKS = {
-    "Alice in Wonderland": "https://github.com/kuemit/txt_book/raw/master/examples/alice_in_wonderland.txt",
+    "Alice in Wonderland": "https://www.gutenberg.org/files/11/11-0.txt",
     "Adventures of Sherlock Holmes": "https://www.gutenberg.org/ebooks/1661.txt.utf-8",
 }
 

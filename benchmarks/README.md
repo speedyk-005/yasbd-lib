@@ -1,13 +1,13 @@
 # Benchmarks
 
-_Last updated: 2026-12-16_
+_Last updated: 2026-12-26_
 
 So you want to know how yasbd stacks up against the competition? Fair enough. Here are the contenders:
 
 | Library | Version | About | Source |
 |---|---|---|---|
 | pysbd | 0.3.4 | Rule-based, 23 langs, EMNLP 2020 paper. The incumbent yasbd was built to fix. | [GitHub](https://github.com/nipunsadvilkar/pySBD) / [pypi](https://pypi.org/project/pysbd/) |
-| sentencex | 1.0.39 | Rust core + Python bindings, ~300 langs. Opinionated: prefer no split over wrong split. | [GitHub](https://github.com/wikimedia/sentencex) / [pypi](https://pypi.org/project/sentencex/) |
+| sentencex | 1.0.42 | Rust core + Python bindings, ~300 langs. Opinionated: prefer no split over wrong split. | [GitHub](https://github.com/wikimedia/sentencex) / [pypi](https://pypi.org/project/sentencex/) |
 | sentsplit | 1.0.8 | CRF model + regex hybrid, 12 langs. Trainable custom models. Heavier. | [GitHub](https://github.com/zaemyung/sentsplit) / [pypi](https://pypi.org/project/sentsplit/) |
 | nupunkt | 0.8.0 | Zero deps, legal-text optimized. Claims 91.1% precision at 10M chars/sec. ~12 langs. | [GitHub](https://github.com/alea-institute/nupunkt) / [pypi](https://pypi.org/project/nupunkt/) |
 | blingfire | 0.1.8 | Microsoft C++ FSM + Python bindings. Language agnostic. | [GitHub](https://github.com/microsoft/BlingFire) / [pypi](https://pypi.org/project/blingfire/) |
@@ -30,7 +30,7 @@ The format is simple: throw edge cases at each library. Does it split where it s
 
 Aggregate score across all 112 English edge cases in [`EN_GOLDEN_DATA.py`](https://github.com/speedyk-005/yasbd-lib/blob/main/benchmarks/EN_GOLDEN_DATA.py) via [`run_golden.py`](https://github.com/speedyk-005/yasbd-lib/blob/main/benchmarks/run_golden.py). Expanded from pysbd's original 48 to 112 cases: we removed biased/wrong expectations (like splitting mid-ellipsis or bad punctuation in dialog) and added cases for abbreviation chains, contiguous terminators, exclamation-safe words, academic citations, and more.
 
-The **Passed** column is a strict sentence-string equality check. Alongside it, we report boundary-level **Precision**, **Recall**, and **F1** computed by [`scorer.py`](https://github.com/speedyk-005/yasbd-lib/blob/main/benchmarks/scorer.py).
+The **Exact Match** column is a strict sentence-string equality check shown as passed/total (percentage). Alongside it, we report boundary-level **Precision**, **Recall**, and **F1** computed by [`scorer.py`](https://github.com/speedyk-005/yasbd-lib/blob/main/benchmarks/scorer.py).
 
 ### Boundary metric methodology
 
@@ -43,9 +43,9 @@ The **Passed** column is a strict sentence-string equality check. Alongside it, 
 
 All three are bounded `[0, 1]`; they fall back to `0.0` when no useful boundary signal exists (e.g. an empty gold).
 
-| Library | Passed | Precision | Recall | F1 |
+| Library | Exact Match | Precision | Recall | F1 |
 |---|---|---|---|---|
-| **yasbd** | 111/112 (99.1%) | 100.0% | 99.5% | 99.7% |
+| **yasbd** | 111/112 (99.1%) | **100.0%** | **99.5%** | **99.7%** |
 | pysbd | 89/112 (79.5%) | 89.7% | 92.6% | 91.1% |
 | blingfire | 88/112 (78.6%) | 86.6% | 89.4% | 88.0% |
 | sentencex | 87/112 (77.7%) | 87.6% | 90.4% | 89.0% |
@@ -56,35 +56,52 @@ All three are bounded `[0, 1]`; they fall back to `0.0` when no useful boundary 
 
 yasbd achieves 111/112 (99.1%) with zero false positives. The only failing case is the lowercased-starter example beginning `Have you heard of the new library.`
 
+## GENIA benchmark
+
+Evaluated on 2,000 biomedical abstracts from the GENIA corpus 3.02 (16,484 gold sentences) via [`run_golden.py`](https://github.com/speedyk-005/yasbd-lib/blob/main/benchmarks/run_golden.py). If `benchmarks/genia_abstract.xml` is missing, the script auto-extracts it from `GENIAcorpus3.02.tgz` in the project root or `benchmarks/`; otherwise it skips with setup instructions.
+
+| Library | Exact Match | Precision | Recall | F1 |
+|---|---|---|---|---|
+| sentencex | **1847/2000 (92.3%)** | 99.2% | 98.9% | 99.0% |
+| **yasbd** | 1834/2000 (91.7%) | **99.7%** | **99.0%** | **99.4%** |
+| blingfire | 1820/2000 (91.0%) | 99.7% | 98.9% | 99.3% |
+| pysbd | 1790/2000 (89.5%) | 98.7% | 98.8% | 98.8% |
+| sentence-splitter | 1770/2000 (88.5%) | 99.6% | 98.6% | 99.1% |
+| nupunkt | 1744/2000 (87.2%) | 99.6% | 98.4% | 99.0% |
+| spacy-sentencizer | 1607/2000 (80.3%) | 97.6% | 96.0% | 96.8% |
+| sentsplit | 1413/2000 (70.7%) | 96.2% | 97.2% | 96.7% |
+
+sentencex posts the highest exact-match rate (92.3%), while yasbd leads boundary-level F1 at 99.4% with 99.7% precision.
+
 ## Book benchmarks
 
 Real-world performance on full-length books via [`bench_books.py`](https://github.com/speedyk-005/yasbd-lib/blob/main/benchmarks/bench_books.py).
 
-### Alice in Wonderland (148,208 chars)
+### Alice in Wonderland (144,696 chars)
 
 | Library | Cold (ms) | Warm (ms) | Sentences |
 |---|---|---|---|
-| blingfire | 14.6 | 13.1 | 676 |
-| nupunkt | 44.2 | 9.0 | 1362 |
-| pysbd | 1316.7 | 1367.7 | 3378 |
-| sentence-splitter | 365.3 | 370.5 | 3960 |
-| sentencex | 6.5 | 3.0 | 2014 |
-| sentsplit | 1610.5 | 2266.1 | 4170 |
-| spacy-sentencizer | 864.2 | 398.5 | 1622 |
-| yasbd | 796.6 | 371.1 | 1447 |
+| blingfire | 14.0 | 9.6 | 1122 |
+| nupunkt | 44.1 | 8.4 | 1368 |
+| pysbd | 1370.6 | 1381.0 | 3362 |
+| sentence-splitter | 453.4 | 408.0 | 3930 |
+| sentencex | 4.7 | 2.7 | 2047 |
+| sentsplit | 1441.2 | 1640.7 | 4000 |
+| spacy-sentencizer | 573.9 | 302.3 | 1635 |
+| yasbd | 385.4 | 351.0 | 1582 |
 
 ### Adventures of Sherlock Holmes (593,911 chars)
 
 | Library | Cold (ms) | Warm (ms) | Sentences |
 |---|---|---|---|
-| blingfire | 50.4 | 46.4 | 5185 |
-| nupunkt | 186.5 | 49.1 | 6605 |
-| pysbd | 16979.0 | 16284.7 | 14501 |
-| sentence-splitter | 10360.7 | 10238.5 | 16269 |
-| sentencex | 13.7 | 11.6 | 7142 |
-| sentsplit | 8410.9 | 9484.0 | 15961 |
-| spacy-sentencizer | 1696.5 | 1401.7 | 6900 |
-| yasbd | 1476.4 | 1484.2 | 5983 |
+| blingfire | 44.1 | 44.2 | 5185 |
+| nupunkt | 166.6 | 44.6 | 6605 |
+| pysbd | 15024.1 | 15155.3 | 14501 |
+| sentence-splitter | 8819.9 | 9184.0 | 16269 |
+| sentencex | 17.9 | 23.9 | 7203 |
+| sentsplit | 8414.2 | 7819.4 | 15961 |
+| spacy-sentencizer | 2245.7 | 1124.0 | 6900 |
+| yasbd | 1373.8 | 1538.9 | 5983 |
 
 > **Runtime:** ~4 min 30 sec on a single machine (8 segmenters × 2 books).
 
@@ -1878,7 +1895,7 @@ The meeting is at 2 p.m. Mwen pral vini.
 
 ### The accuracy leader: yasbd
 
-**yasbd** ranks #1 across every accuracy test in this suite—chat logs, compound abbreviations, CJK quotes, newline wrapping, emoji boundaries, and accented/low-resource inputs. Pure Python with no native dependencies, warm latencies in the ~0.3–5.2 ms range on these snippets (and ~371 ms / ~1,484 ms on full books) give it the cleanest overall boundary accuracy.
+**yasbd** ranks #1 across every accuracy test in this suite—chat logs, compound abbreviations, CJK quotes, newline wrapping, emoji boundaries, and accented/low-resource inputs. Pure Python with no native dependencies, warm latencies in the ~0.3–5.2 ms range on these snippets (and ~351 ms / ~1,539 ms on full books) give it the cleanest overall boundary accuracy.
 
 ### Fast and selective: blingfire
 
@@ -1892,11 +1909,11 @@ The meeting is at 2 p.m. Mwen pral vini.
 
 ### Fast warm speed, mixed edge cases: nupunkt
 
-**nupunkt** posts very low warm times (~0.02–0.38 ms on snippets; 9.0 ms on *Alice in Wonderland* and 49.1 ms on *Sherlock Holmes*), matching `yasbd` on newline continuation and handling abbreviations well in English chat logs, but it splits inside Spanish/Greek quotes, merges some Haitian Creole boundaries, and does not segment `。`/`？` in Japanese.
+**nupunkt** posts very low warm times (~0.02–0.38 ms on snippets; 8.4 ms on *Alice in Wonderland* and 44.6 ms on *Sherlock Holmes*), matching `yasbd` on newline continuation and handling abbreviations well in English chat logs, but it splits inside Spanish/Greek quotes, merges some Haitian Creole boundaries, and does not segment `。`/`？` in Japanese.
 
 ### Slower and uneven: pysbd & sentsplit
 
-**pysbd** is the slowest library on the book benchmarks (1,367.7 ms warm on *Alice*, 16,284.7 ms warm on *Sherlock*) and over-splits compound abbreviations in French, Polish, Spanish, and Greek as well as breaking on `\n` in newline-continuation text.
+**pysbd** is the slowest library on the book benchmarks (1,381.0 ms warm on *Alice*, 15,155.3 ms warm on *Sherlock*) and over-splits compound abbreviations in French, Polish, Spanish, and Greek as well as breaking on `\n` in newline-continuation text.
 
 **sentsplit** is often the slowest on short snippets (~5.7–22.2 ms warm) and shows mixed behavior—keeping French compound abbreviations intact, but splitting on `\n`, leaving leading spaces, or failing to segment CJK `。`/`？` in Japanese.
 
