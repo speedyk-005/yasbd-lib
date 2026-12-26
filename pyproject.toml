@@ -172,6 +172,7 @@ ignore = ["PLW2901", "COM812", "D203", "D213", "RUF001", "RUF003", "RUF012", "S3
 "tests/*" = ["E501", "S101", "PLR2004", "Q0", "ERA001", "SLF001", "PT006", "ARG002"]
 "benchmarks/*" = ["E501", "FBT001", "FBT002", "PLR2004", "BLE001", "INP001"]
 "examples/*" = ["INP001"]
+"scripts/build_paper_pdf.py" = ["E501"]
 "src/yasbd/_vendor/*" = ["ALL"]
 
 [tool.ruff.format]
