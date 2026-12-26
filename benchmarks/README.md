@@ -56,6 +56,23 @@ All three are bounded `[0, 1]`; they fall back to `0.0` when no useful boundary 
 
 yasbd achieves 111/112 (99.1%) with zero false positives. The only failing case is the lowercased-starter example beginning `Have you heard of the new library.`
 
+## GENIA benchmark
+
+Evaluated on 2,000 biomedical abstracts from the GENIA corpus 3.02 (16,484 gold sentences) via [`run_golden.py`](https://github.com/speedyk-005/yasbd-lib/blob/main/benchmarks/run_golden.py). If `benchmarks/genia_abstract.xml` is missing, the script auto-extracts it from `GENIAcorpus3.02.tgz` in the project root or `benchmarks/`; otherwise it skips with setup instructions.
+
+| Library | Passed | Precision | Recall | F1 |
+|---|---|---|---|---|
+| sentencex | 1847/2000 (92.3%) | 99.2% | 98.9% | 99.0% |
+| **yasbd** | 1834/2000 (91.7%) | **99.7%** | **99.0%** | **99.4%** |
+| blingfire | 1820/2000 (91.0%) | 99.7% | 98.9% | 99.3% |
+| pysbd | 1790/2000 (89.5%) | 98.7% | 98.8% | 98.8% |
+| sentence-splitter | 1770/2000 (88.5%) | 99.6% | 98.6% | 99.1% |
+| nupunkt | 1744/2000 (87.2%) | 99.6% | 98.4% | 99.0% |
+| spacy-sentencizer | 1607/2000 (80.3%) | 97.6% | 96.0% | 96.8% |
+| sentsplit | 1413/2000 (70.7%) | 96.2% | 97.2% | 96.7% |
+
+sentencex posts the highest exact-match rate (92.3%), while yasbd leads boundary-level F1 at 99.4% with 99.7% precision.
+
 ## Book benchmarks
 
 Real-world performance on full-length books via [`bench_books.py`](https://github.com/speedyk-005/yasbd-lib/blob/main/benchmarks/bench_books.py).
