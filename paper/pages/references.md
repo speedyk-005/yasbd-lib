@@ -1,0 +1,22 @@
+# References
+
+- [1] N. Sadvilkar and M. Neumann, "PySBD: Pragmatic Sentence Boundary Disambiguation," in *Proc. EMNLP Workshop for NLP Open Source Software (NLP-OSS)*, 2020; arXiv:2010.09657. [Online]. Available: https://arxiv.org/abs/2010.09657
+- [2] S. Saint-Jean, "yasbd-lib: A pure Python, rule-based multilingual sentence boundary detector," GitHub repository. [Online]. Available: https://github.com/speedyk-005/yasbd-lib
+- [3] PySBD Contributors, "Issue #108: Examples of modifying sentence segmentation rules," GitHub. [Online]. Available: https://github.com/nipunsadvilkar/pySBD/issues/108
+- [4] yasbd-lib Contributors, "Benchmarks documentation (`benchmarks/README.md`)," GitHub. [Online]. Available: https://github.com/speedyk-005/yasbd-lib/blob/main/benchmarks/README.md
+- [5] yasbd-lib Contributors, "Issue #198: Core languages locked at 39," GitHub. [Online]. Available: https://github.com/speedyk-005/yasbd-lib/issues/198
+- [6] yasbd-lib Contributors, "Language rule template (`_template.py`)," GitHub. [Online]. Available: https://github.com/speedyk-005/yasbd-lib/blob/main/src/yasbd/rules/_template.py
+- [7] PySBD Contributors, "English segmentation tests (`tests/lang/test_english.py`)," GitHub. [Online]. Available: https://github.com/nipunsadvilkar/pySBD/blob/master/tests/lang/test_english.py
+- [8] Microsoft, "BlingFire: A lightning fast finite state machine and regular expression NLP library," GitHub repository. [Online]. Available: https://github.com/microsoft/BlingFire
+- [9] PySBD Contributors, "Issue #135: Archive project," GitHub. [Online]. Available: https://github.com/nipunsadvilkar/pySBD/issues/135
+- [10] Wikimedia, "sentencex: A sentence boundary detection library with a Rust core and Python bindings," GitHub repository. [Online]. Available: https://github.com/wikimedia/sentencex
+- [11] Alea Institute, "nupunkt: Next-generation Punkt sentence boundary detection," GitHub repository. [Online]. Available: https://github.com/alea-institute/nupunkt
+- [12] MediCloud, "sentence-splitter: Heuristic sentence boundary splitter (Europarl / Koehn & Schroeder)," GitHub repository (archived 2025). [Online]. Available: https://github.com/mediacloud/sentence-splitter
+- [13] Explosion, "spaCy: Industrial-strength natural language processing in Python," GitHub repository. [Online]. Available: https://github.com/explosion/spaCy
+- [14] HackerNoon, "How yasbd-lib reached v1.0 after stress-testing 39 languages," HackerNoon. [Online]. Available: https://hackernoon.com/how-yasbd-lib-reached-v10-after-stress-testing-39-languages
+- [15] HackerNoon, "Choosing a Python sentence boundary detection library," HackerNoon. [Online]. Available: https://hackernoon.com/choosing-a-python-sentence-boundary-detection-library
+- [16] M. J. Bommarito, "Precise legal sentence boundary detection for retrieval at scale," arXiv:2504.04131, 2025.
+- [17] J. C. Reynar and A. Ratnaparkhi, "A maximum entropy approach to identifying sentence boundaries," in *Proc. 5th Conf. Applied Natural Language Processing (ANLC)*, 1997, pp. 16-19.
+- [18] PySBD Contributors, "Span reconstruction in transformation pipeline (`pysbd/segmenter.py`, lines 59-77, commit 5905f13)," GitHub. [Online]. Available: https://github.com/nipunsadvilkar/pySBD/blob/5905f13/pysbd/segmenter.py#L59-L77
+- [19] Speed_k_5, "How to build a custom sentence splitter for your language with yasbd-lib," DEV Community. [Online]. Available: https://dev.to/speed_k_5/how-to-build-a-custom-sentence-splitter-for-your-language-with-yasbd-lib-22nm
+- [20] yasbd-lib Contributors, "English golden benchmark dataset (`benchmarks/EN_GOLDEN_DATA.py`)," GitHub. [Online]. Available: https://github.com/speedyk-005/yasbd-lib/blob/main/benchmarks/EN_GOLDEN_DATA.py

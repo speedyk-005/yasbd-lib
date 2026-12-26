@@ -1,0 +1,3 @@
+# Abstract (0.5 page)
+
+`yasbd-lib` is a rule-based multilingual sentence boundary detector that pairs curated rule tables with a two-pass offset scan over immutable text. By avoiding placeholder string mutation, it preserves direct character-span alignment while supporting 39 core languages in the v1.x series and additional coverage via external language packs. On a 112-case English edge-case suite, it achieves 99.1% accuracy (with zero false positives on the reported split metric), and on *Sherlock* warm runs it reaches roughly 10x higher throughput than the compared baseline. This paper details the architecture, rule taxonomy, benchmark methodology, and trade-offs relative to existing sentence boundary detectors.
