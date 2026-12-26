@@ -675,6 +675,23 @@ Want to build a lang pack? Start with the [language template](https://github.com
 
 ---
 
+## 📚 Citation
+
+If you use `yasbd-lib` in research or academic work, please cite it. GitHub also exposes a **Cite this repository** button via [`CITATION.cff`](https://github.com/speedyk-005/yasbd-lib/blob/main/CITATION.cff).
+
+```bibtex
+@software{SaintJean_yasbd_lib_2026,
+  author  = {Saint-Jean, Shouby},
+  title   = {{yasbd-lib}: A rule-based multilingual sentence boundary detector},
+  year    = {2026},
+  version = {1.1.1},
+  license = {MPL-2.0},
+  url     = {https://github.com/speedyk-005/yasbd-lib}
+}
+```
+
+---
+
 ## <a name="integrations-and-ecosystem"></a><img src="https://raw.githubusercontent.com/speedyk-005/yasbd-lib/main/assets/header_icons/header_icon_5.gif" width="5%"> Integrations & Ecosystem
 
 See [**INTEGRATIONS.md**](https://github.com/speedyk-005/yasbd-lib/blob/main/INTEGRATIONS.md) for the full list.

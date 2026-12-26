@@ -1,0 +1,25 @@
+cff-version: 1.2.0
+message: "If you use yasbd-lib in academic work, please cite it using the metadata below."
+title: "yasbd-lib: A rule-based multilingual sentence boundary detector"
+type: software
+authors:
+  - family-names: Saint-Jean
+    given-names: Shouby
+    alias: speedyk-005
+version: 1.1.1
+date-released: 2026-12-17
+license: MPL-2.0
+repository-code: "https://github.com/speedyk-005/yasbd-lib"
+url: "https://github.com/speedyk-005/yasbd-lib"
+abstract: >-
+  yasbd-lib is a pure Python, rule-based multilingual sentence boundary detector
+  that pairs curated rule tables with a two-pass offset scan over immutable text.
+  It supports 39 core languages, with optional external language packs and
+  integrations for spaCy and pysbd-compatible pipelines.
+keywords:
+  - sentence boundary detection
+  - sentence segmentation
+  - sentence splitting
+  - natural language processing
+  - rule-based NLP
+  - multilingual
