@@ -15,10 +15,7 @@ PROJECT_ROOT = BENCH_DIR.parent
 GENIA_XML_PATH = BENCH_DIR / "genia_abstract.xml"
 GENIA_TAR_NAME = "GENIAcorpus3.02.tgz"
 GENIA_TAR_MEMBER = "GENIA_term_3.02/GENIAcorpus3.02.xml"
-GENIA_URL = (
-    "https://www.nactem.ac.uk/GENIA/current/GENIA-corpus/Term/"
-    "GENIAcorpus3.02.tgz"
-)
+GENIA_URL = "https://www.nactem.ac.uk/GENIA/current/GENIA-corpus/Term/GENIAcorpus3.02.tgz"
 
 
 def _score_color(pct: float) -> str:
@@ -56,11 +53,7 @@ def _evaluate_segmenter(seg, cases):
     pct = passed / total * 100 if total > 0 else 0.0
     precision = tp / (tp + fp) if (tp + fp) > 0 else 0.0
     recall = tp / (tp + fn) if (tp + fn) > 0 else 0.0
-    f1 = (
-        2 * (precision * recall) / (precision + recall)
-        if (precision + recall) > 0
-        else 0.0
-    )
+    f1 = 2 * (precision * recall) / (precision + recall) if (precision + recall) > 0 else 0.0
 
     return {
         "passed": passed,
@@ -87,9 +80,7 @@ def _print_worst_failure(name, result):
     """Print only the shortest failing example (scores are in the table)."""
     if result["failures"]:
         shortest_failure = min(result["failures"], key=lambda f: len(f[0]))
-        console.print(
-            f"{name:20s} worst case: {shortest_failure[0][:60]!r}"
-        )
+        console.print(f"{name:20s} worst case: {shortest_failure[0][:60]!r}")
     else:
         console.print(f"{name:20s} Perfect!")
 
@@ -155,8 +146,7 @@ def _extract_genia_tar(tar_path: Path) -> Path | None:
         return GENIA_XML_PATH
     except (tarfile.TarError, KeyError, OSError) as exc:
         console.print(
-            f"[bold red]Could not extract GENIA corpus from "
-            f"{tar_path}: {exc}[/bold red]"
+            f"[bold red]Could not extract GENIA corpus from {tar_path}: {exc}[/bold red]"
         )
         return None
     finally:
@@ -181,21 +171,13 @@ def _resolve_genia_corpus() -> Path | None:
 def _print_genia_setup_hint() -> None:
     """Explain how to obtain the optional GENIA corpus."""
     console.print(
-        "[yellow]GENIA Corpus Evaluation skipped: "
-        f"{GENIA_XML_PATH} not found.[/yellow]"
+        f"[yellow]GENIA Corpus Evaluation skipped: {GENIA_XML_PATH} not found.[/yellow]"
     )
     console.print("To enable it, download and extract the corpus:")
     console.print(f"  curl -L -o {GENIA_TAR_NAME} {GENIA_URL}")
-    console.print(
-        "  tar -xzf GENIAcorpus3.02.tgz "
-        "GENIA_term_3.02/GENIAcorpus3.02.xml"
-    )
-    console.print(
-        "  mv GENIA_term_3.02/GENIAcorpus3.02.xml benchmarks/genia_abstract.xml"
-    )
-    console.print(
-        "Or keep GENIAcorpus3.02.tgz in the project root or benchmarks/ and rerun."
-    )
+    console.print("  tar -xzf GENIAcorpus3.02.tgz GENIA_term_3.02/GENIAcorpus3.02.xml")
+    console.print("  mv GENIA_term_3.02/GENIAcorpus3.02.xml benchmarks/genia_abstract.xml")
+    console.print("Or keep GENIAcorpus3.02.tgz in the project root or benchmarks/ and rerun.")
 
 
 def _load_genia_corpus(path: str):
@@ -205,7 +187,7 @@ def _load_genia_corpus(path: str):
     """
     import xml.etree.ElementTree as ET
 
-    context = ET.iterparse(path, events=("end",))
+    context = ET.iterparse(path, events=("end",))  # noqa: S314
     for _, elem in context:
         if elem.tag != "article":
             continue
