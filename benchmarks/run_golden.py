@@ -183,9 +183,9 @@ def _load_genia_corpus(path: str):
 
     Yields (pmid, list_of_gold_sentences) per article.
     """
-    import xml.etree.ElementTree as ET
+    from defusedxml.ElementTree import iterparse
 
-    context = ET.iterparse(path, events=("end",))  # noqa: S314
+    context = iterparse(path, events=("end",))
     for _, elem in context:
         if elem.tag != "article":
             continue
