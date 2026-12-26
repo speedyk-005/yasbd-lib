@@ -1,6 +1,6 @@
 # 4. Experiments
 
-[Image: plot]
+![Benchmark performance plot](../../benchmarks/bench.png)
 
 We evaluate `yasbd-lib` v1.1.1 [2, 4] against seven contemporary sentence boundary detection (SBD) libraries: `pysbd` (0.3.4) [1], `sentencex` (1.0.42) [10], `sentsplit` (1.0.8), `nupunkt` (0.8.0) [11], `blingfire` (0.1.8) [8], `sentence-splitter` (1.4) [12], and `spaCy-sentencizer` (3.8.21) [13].
 
@@ -61,7 +61,7 @@ Note that higher counts in sentsplit/sentence-splitter/pysbd correlate with over
 
 ## 4.5 Domain and Multilingual Stress Suites
 
-Beyond the golden suites, we evaluate boundary fidelity and warm latency on eight targeted scenarios: normal English, complex academic prose (18 target sentences), newline continuation (7), emoji boundaries (6), informal chat logs (17), French compound abbreviations (4), Japanese `「...？」` quotes (24), Polish decimal/quote cases (18), Spanish guillemets/abbreviations (6), Greek multi-dot abbreviations (17), and Haitian Creole (24), noting that not every baseline supports every locale [4].
+Beyond the golden suites, we evaluate boundary fidelity and warm latency on ten targeted scenarios: normal English, complex academic prose (18 target sentences), newline continuation (7), emoji boundaries (6), informal chat logs (17), French compound abbreviations (4), Japanese `「...？」` quotes (24), Polish decimal/quote cases (18), Spanish guillemets/abbreviations (6), Greek multi-dot abbreviations (17), and Haitian Creole (24), noting that not every baseline supports every locale [4].
 
 | Scenario | yasbd Sents / Warm (ms) | Runner-Up (Sents / Warm) | Primary Failure Mode Among Baselines |
 | :--- | :---: | :--- | :--- |
@@ -70,7 +70,7 @@ Beyond the golden suites, we evaluate boundary fidelity and warm latency on eigh
 | Emoji boundaries | 6 / 0.34 | pysbd (6 / 0.79) | Detaching emojis to next sentence or under-splitting |
 | Chat log | 17 / 3.19 | nupunkt (40 / 0.38) | Over-splitting (`spacy`, `nupunkt`) or collapsing to 1 (`blingfire`) |
 | French (`fr`) | 4 / 1.06 | blingfire (4 / 0.06) | Fragmenting `c.-à-d.`, `m.-à-j.`, `R.-V.`, `av.-j.-c.` |
-| Japanese (`ja`) | 24 / 0.87 | sentencex (25 / 0.08) | Splitting inside `「...？」` or ignoring `。`/`？` |
+| Japanese (`ja`) | 24 / 0.87 | sentencex (25 / 0.08) | Splitting inside `U+300C...U+FF1F` or ignoring `U+3002`/`U+FF1F` |
 | Polish (`pl`) | 18 / 2.42 | blingfire (17 / 0.08) | Splitting `godz.`, `tj.`, `ul.`, `m.in.`, or quotes |
 | Spanish (`es`) | 6 / 1.68 | nupunkt (7 / 0.11) | Splitting `Cía.`, `Asoc.`, `p. ej.`, or guillemets |
 | Greek (`el`) | 17 / 2.11 | blingfire (20 / 0.10) | Splitting `π.μ.`, `κ.`, `χλμ.`, or detaching quotes |

@@ -1,6 +1,4 @@
-# 1. Introduction (1 page)
-
-[Image: flowchart_two_pass_architecture.png]
+# 1. Introduction
 
 **1.1 Problem statement.** Sentence boundary detection (SBD) is a foundational step in NLP pipelines. Abbreviations such as `Dr.` and `U.S.A.`, decimal numbers, URLs, nested quotes, ellipses, and informal punctuation make naive period splitting unreliable. Misplaced boundaries propagate into downstream tasks: information extraction, summarization, translation, and readability analysis.
 
@@ -8,4 +6,4 @@
 
 **1.3 yasbd-lib's approach.** Rather than relying on learned weights or mutating input text with placeholder masks, `yasbd-lib` [2] pairs curated rule tables with a two-pass offset/pointer scan that collects candidate boundaries and filters false positives. The goal is deterministic segmentation and direct character-span alignment across 39 core languages.
 
-**1.4 Paper organization.** Section 2 surveys contemporary SBD tools (eight baselines plus `yasbd-lib`). Section 3 details the two-pass offset architecture and rule categories. Section 4 presents the 112-case English edge-case suite and throughput measurements on *Alice* (1,447 sentences) and *Sherlock* (5,983 sentences). Section 5 analyzes per-category errors. Section 6 discusses maintenance, stability, and alignment trade-offs [4]. Section 7 concludes with limitations and future work.
+**1.4 Paper organization.** Section 2 surveys contemporary SBD tools (eight baselines plus `yasbd-lib`). Section 3 details the two-pass offset architecture and rule categories. Section 4 presents the 112-case English edge-case suite, GENIA 3.02 biomedical evaluation, multilingual stress suites, and throughput measurements on *Alice* (1,582 `yasbd` sentences) and *Sherlock* (5,983 `yasbd` sentences). Section 5 analyzes results, per-category errors, and throughput/fidelity trade-offs. Section 6 discusses alignment trade-offs, maintenance, and threats to validity [4]. Section 7 concludes with limitations and future work.

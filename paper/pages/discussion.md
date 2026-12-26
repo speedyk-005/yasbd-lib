@@ -1,7 +1,5 @@
 # 6. Discussion
 
-[Image: boundary_detection.png]
-
 The benchmarks and engineering notes point to a clear structural trade-off in sentence boundary detection: **span and rule fidelity** versus **raw throughput and maintenance cost**.
 
 ## 6.1 Predictable Alignment vs. Mutation and Heuristics

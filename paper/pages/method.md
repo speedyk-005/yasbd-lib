@@ -1,6 +1,6 @@
-# 3. Method (1.5 pages)
+# 3. Method
 
-[Image: two_pass_pointer_engine.png]
+![Two-pass architecture flowchart](../../assets/flowchart_two_pass_architecture.png)
 
 **3.1 Two-pass offset engine.** Given an immutable input string $S$ of length $n$, `yasbd-lib` produces sentence boundaries as half-open character index pairs $(i, j)$ (or split views derived from them) without rewriting $S$. *Pass 1 (candidate scan)* records indices of potential terminators and structural delimiters in a single linear sweep, bounding long runs of repeated punctuation, whitespace, or brackets so pathological inputs do not stall. *Pass 2 (elimination & span emission)* evaluates each candidate against contextual windows (preceding token, trailing whitespace/case, and quote/bracket nesting depth) and drops false splits before emitting final boundaries.
 
@@ -14,4 +14,4 @@
 - **(e) Newline continuations:** Distinguishes hard paragraph/line breaks from soft wraps inside lists or headings.
 - **(f) Informal chat punctuation:** Bounds repeated `?`/`!` runs and ellipsis sequences without over-splitting.
 
-**3.4 Extensibility, packs, and integration.** Core v1.x ships with 39 frozen built-in languages. External packs (`external_lang_packs`) extend locale coverage without mutating core tables (following the community rule schema [6]) under an explicit contract for precedence, fallback, and override conflict resolution. For domain or layout overrides outside prose defaults (such as UI callouts, domain specific abbreviations, ...), callers can attach a post-processing hook that adjusts boundary indices in place while keeping $(i, j)$ offsets aligned with $S$; adapters expose those spans to downstream consumers without copying or re-tokenizing [2]. Full parameter catalogs, flags, and usage recipes remain in the repository documentation rather than the specification.
+**3.4 Extensibility, packs, and integration.** Core v1.x ships with 39 frozen built-in languages. External packs (`external_lang_packs`) extend locale coverage without mutating core tables (following the community rule schema [6]) under an explicit contract for precedence, fallback, and override conflict resolution. For domain or layout overrides outside prose defaults (such as UI callouts, domain-specific abbreviations, ...), callers can attach a post-processing hook that adjusts boundary indices in place while keeping $(i, j)$ offsets aligned with $S$; adapters expose those spans to downstream consumers without copying or re-tokenizing [2]. Full parameter catalogs, flags, and usage recipes remain in the repository documentation rather than the specification.

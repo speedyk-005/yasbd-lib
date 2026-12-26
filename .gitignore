@@ -231,6 +231,7 @@ skills-lock.json
 .opencode/
 
 # Temporary working files
+paper/paper.pdf
 issue.md
 pr.md
 

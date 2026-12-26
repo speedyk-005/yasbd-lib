@@ -1,4 +1,4 @@
-# 2. Related Work (0.5 page)
+# 2. Related Work
 
 The following libraries represent the principal contemporary SBD tools evaluated against the golden benchmark, spanning transformation pipelines, statistical/heuristic models, and rule-based offset engines.
 
