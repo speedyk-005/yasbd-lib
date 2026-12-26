@@ -83,26 +83,15 @@ def _evaluate_library(name, seg, cases):
     return result
 
 
-def _print_result_line(name, result, show_failures=False):
-    """Print a single library's summary line to the console."""
-    console.print(
-        f"{name:20s} {result['passed']:2d}/{result['total']} "
-        f"({result['pct']:5.1f}%)",
-        end="",
-    )
-    console.print(
-        f"  P:{result['precision']:5.1%} R:{result['recall']:5.1%} "
-        f"F1:{result['f1']:5.1%}",
-        end="",
-    )
-    if show_failures:
-        if result["failures"]:
-            shortest_failure = min(result["failures"], key=lambda f: len(f[0]))
-            console.print(f"  worst: {shortest_failure[0][:60]!r}")
-        else:
-            console.print("  Perfect!")
+def _print_worst_failure(name, result):
+    """Print only the shortest failing example (scores are in the table)."""
+    if result["failures"]:
+        shortest_failure = min(result["failures"], key=lambda f: len(f[0]))
+        console.print(
+            f"{name:20s} worst case: {shortest_failure[0][:60]!r}"
+        )
     else:
-        console.print()
+        console.print(f"{name:20s} Perfect!")
 
 
 def _build_summary_table(report, title, title_style):
@@ -255,7 +244,7 @@ def run_golden_tests():
     for name, seg in sorted(segmenters.items()):
         result = _evaluate_library(name, seg, GOLDEN_EN_RULES_TEST_CASES)
         report.append(result)
-        _print_result_line(name, result, show_failures=True)
+        _print_worst_failure(name, result)
 
     console.print("\n", _build_summary_table(report, "Golden Test Results", "bold cyan"))
 
@@ -282,7 +271,7 @@ def run_golden_tests():
             for name, seg in sorted(segmenters.items()):
                 result = _evaluate_library(name, seg, genia_cases)
                 genia_report.append(result)
-                _print_result_line(name, result)
+                _print_worst_failure(name, result)
 
             console.print(
                 _build_summary_table(genia_report, "GENIA Corpus Evaluation", "magenta")
