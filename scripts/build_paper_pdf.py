@@ -39,6 +39,11 @@ PLACEHOLDER_RE = re.compile(r"\[Image:\s*([^\]]+)\]")
 MD_LINK_RE = re.compile(r'href="(?:\./)?([a-z0-9_-]+)\.md(?:#[^"]*)?"')
 
 CSS = """
+@font-face {
+  font-family: "PaperCJK";
+  src: url("assets/fonts/NotoSansJP[wght].ttf") format("truetype");
+}
+
 @page {
   size: A4;
   margin: 1in 0.9in;
