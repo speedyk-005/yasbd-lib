@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it using the metadata from this file."
+title: "yasbd-lib: A Pure-Python, Rule-Based Multilingual Sentence Boundary Detector"
+version: 1.1.1
+license: MPL-2.0
+repository-code: "https://github.com/speedyk-005/yasbd-lib"
+authors:
+  - family-names: Saint-Jean
+    given-names: Shouby
+keywords:
+  - Python
+  - NLP
+  - sentence boundary detection
+  - tokenization
+  - multilingual
+abstract: "A pure-Python, rule-based multilingual sentence boundary detector that preserves character-span alignment without mutating input strings."
