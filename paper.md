@@ -1,5 +1,5 @@
 ---
-title: 'yasbd-lib: A Pure-Python, Rule-Based Multilingual Sentence Boundary Detector'
+title: 'yasbd-lib: A Pure-Python, Rule-Based Multilingual Sentence Boundary Detector with Native Span Tracking'
 tags:
   - Python
   - NLP
