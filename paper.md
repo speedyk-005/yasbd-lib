@@ -97,7 +97,7 @@ Latency on warm runs of *The Adventures of Sherlock Holmes* drops to 1,538.9 ms 
 | sentsplit         | 1441.2      | 1640.7     | 4000         | 8414.2        | 7819.4       | 15961          |
 +-------------------+-------------+------------+--------------+---------------+--------------+----------------+
 
-On GitHub and PyPI, the repo has 31 releases, 97% test coverage, CI and linting, and external adoption.
+The benchmark suite at https://github.com/speedyk-005/yasbd-lib/tree/060a18f/benchmarks backs up the accuracy and timing tables above. It covers the 112-case English golden set, GENIA 3.02 abstracts, ten multilingual and domain suites, and warm and cold runs on *Alice's Adventures in Wonderland* and *The Adventures of Sherlock Holmes*. Because warm latency depends on hardware and runtime setup, reviewers can re-run the scripts directly against `v1.1.1` rather than relying on a single machine profile.
 
 # AI usage disclosure
 
