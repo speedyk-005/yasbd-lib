@@ -10,7 +10,7 @@
 - **Author:** Shouby Saint-Jean (online: `@speedyk-005`, `@speedk4011`)
 - **Affiliation:** Independent
 - **Date:** December 2026 (benchmark snapshot: `060a18f`)
-- **Status:** Draft v0.1
+- **Status:** Draft v1.0
 
 ---
 

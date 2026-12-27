@@ -70,7 +70,7 @@ Beyond the golden suites, we evaluate boundary fidelity and warm latency on ten 
 | Emoji boundaries | 6 / 0.34 | pysbd (6 / 0.79) | Detaching emojis to next sentence or under-splitting |
 | Chat log | 17 / 3.19 | nupunkt (40 / 0.38) | Over-splitting (`spacy`, `nupunkt`) or collapsing to 1 (`blingfire`) |
 | French (`fr`) | 4 / 1.06 | blingfire (4 / 0.06) | Fragmenting `c.-à-d.`, `m.-à-j.`, `R.-V.`, `av.-j.-c.` |
-| Japanese (`ja`) | 24 / 0.87 | sentencex (25 / 0.08) | Splitting inside `U+300C...U+FF1F` or ignoring `U+3002`/`U+FF1F` |
+| Japanese (`ja`) | 24 / 0.87 | sentencex (25 / 0.08) | Splitting inside `「...？」` or ignoring `。`/`？` |
 | Polish (`pl`) | 18 / 2.42 | blingfire (17 / 0.08) | Splitting `godz.`, `tj.`, `ul.`, `m.in.`, or quotes |
 | Spanish (`es`) | 6 / 1.68 | nupunkt (7 / 0.11) | Splitting `Cía.`, `Asoc.`, `p. ej.`, or guillemets |
 | Greek (`el`) | 17 / 2.11 | blingfire (20 / 0.10) | Splitting `π.μ.`, `κ.`, `χλμ.`, or detaching quotes |

@@ -1,6 +1,6 @@
 # 5. Results & Analysis
 
-Across the 112-case English golden benchmark, the GENIA biomedical benchmark, full-book throughput runs, and eight multilingual/domain stress suites, `yasbd-lib` prioritizes boundary fidelity and clean span/text preservation over raw C++ or Rust throughput. On the golden benchmark, it ranks first with 111/112 passed (99.1%), 100.0% precision, 99.5% recall, and 99.7% F1, outperforming the next-closest baseline (`pysbd` at 89/112, 91.1% F1) by +22 cases.
+Across the 112-case English golden benchmark, the GENIA biomedical benchmark, full-book throughput runs, and ten multilingual/domain stress suites, `yasbd-lib` prioritizes boundary fidelity and clean span/text preservation over raw C++ or Rust throughput. On the golden benchmark, it ranks first with 111/112 passed (99.1%), 100.0% precision, 99.5% recall, and 99.7% F1, outperforming the next-closest baseline (`pysbd` at 89/112, 91.1% F1) by +22 cases.
 
 ## 5.1 Golden Benchmark and Remaining Error Mode
 
@@ -25,7 +25,7 @@ Notably, the "11× faster" framing from earlier notes does not hold uniformly ag
 ## 5.4 Cross-Lingual and Structural Failure Modes
 
 * **Compound abbreviations & citations:** `yasbd` preserves French (`c.-à-d.`, `m.-à-j.`, `R.-V.`, `av.-j.-c.`), Spanish (`p. ej.`, `Cía.`, `Asoc.`), Polish (`godz.`, `tj.`, `ul.`, `m.in.`), Greek (`π.μ.`, `κ.`, `χλμ.`), and academic markers (`Fig. 3`, `Sec. 4.1`, `Eq. (2)`). By contrast, `pysbd` and `sentencex` frequently fragment dotted/hyphenated abbreviations, and `spaCy-sentencizer` splits on most technical abbreviations.
-* **Quotes & non-Latin scripts:** In Japanese, `yasbd` keeps `U+300C...U+FF1F` intact (24 sentences), whereas `blingfire` and `pysbd` split inside quotes/attributions and `nupunkt`, `sentsplit`, and `sentence-splitter` largely fail to segment on `U+3002`/`U+FF1F`. In Spanish, `nupunkt` splits inside `«...»`.
+* **Quotes & non-Latin scripts:** In Japanese, `yasbd` keeps `「...？」` intact (24 sentences), whereas `blingfire` and `pysbd` split inside quotes/attributions and `nupunkt`, `sentsplit`, and `sentence-splitter` largely fail to segment on `。`/`？`. In Spanish, `nupunkt` splits inside `«...»`.
 * **Layout & informal text:** On newline-wrapped prose, `yasbd` and `nupunkt` keep all 7 sentences intact, whereas `pysbd`, `sentsplit`, and `sentence-splitter` split on every `\n` (14 segments). On chat logs, `blingfire` collapses the entire input into 1 sentence, while `spaCy-sentencizer` (46) and `nupunkt` (40) over-segment heavily compared to `yasbd` (17).
 * **Emoji attachment:** `yasbd` keeps reaction emojis attached to the preceding sentence (6 segments), whereas `pysbd`, `sentencex`, `nupunkt`, and `spaCy-sentencizer` detach them onto the following sentence.
 
