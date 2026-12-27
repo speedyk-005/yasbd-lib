@@ -35,7 +35,7 @@ Existing SBD tools fall into three rough buckets: mutating mask pipelines, stati
 * `nupunkt` [@nupunkt] is a zero-dependency pure-Python Punkt segmenter.
 * `sentsplit` [@sentsplit] pairs a CRF with regex heuristics, `sentence-splitter` [@sentencesplitter] implements the Europarl splitter (archived in 2025), and `spaCy-sentencizer` [@spacy] marks token-level boundaries.
 
-We built `yasbd-lib` [@yasbdlib] as a two-pass offset engine with explicit rule sets (`TERMINATORS`, `TITLE_ABBRVS`, `CORP_ENTITY_ABBRVS`, `INLINE_ONLY_ABBRVS`, `COMMON_SENT_STARTERS`, `REFERENCE_ABBRVS`, `NAMES_WITH_EXCLAMATION`, `DOTTED_GEOPOL_ABBRVS`, `SECTION_MARKERS`, `DATE_ABBRVS`, `POST_QUOTATIVE_PARTICLES`, and `REPORTING_WORDS`) and 39 frozen languages, rather than wrapping a mutating pipeline or keeping a fork of an archived tool alive.
+`yasbd-lib` is built [@yasbdlib] as a two-pass offset engine with explicit rule sets (`TERMINATORS`, `TITLE_ABBRVS`, `CORP_ENTITY_ABBRVS`, `INLINE_ONLY_ABBRVS`, `COMMON_SENT_STARTERS`, `REFERENCE_ABBRVS`, `NAMES_WITH_EXCLAMATION`, `DOTTED_GEOPOL_ABBRVS`, `SECTION_MARKERS`, `DATE_ABBRVS`, `POST_QUOTATIVE_PARTICLES`, and `REPORTING_WORDS`) and 39 frozen languages, rather than wrapping a mutating pipeline or keeping a fork of an archived tool alive.
 
 # Software design
 
@@ -43,7 +43,7 @@ Given an immutable string $S$ of length $n$, `yasbd-lib` computes half-open span
 
 Language profiles (`IdRules`, `ViRules`, and the rest of the 39 built-in sets) come from real text corpora, web research such as Wikipedia and style guides, spaCy sentencizer exceptions, abbreviation lists from `pysbd` and other SBD tools, and AI only as a helper. Candidate abbreviations are grouped by category (`TITLE_ABBRVS`, `REFERENCE_ABBRVS`, and so on), deduplicated against the base `Rules` class, tested on sample sentences, and run against the full test suite to catch regressions.
 
-We froze the core at 39 languages and pushed extra locales to `yasbd-auxlang` and `yasbd-union`. Keeping optional features off eager imports and exposing hooks and adapters also cuts down on surprise coupling.
+The core is frozen at 39 languages and pushed extra locales to `yasbd-auxlang` and `yasbd-union`. Keeping optional features off eager imports and exposing hooks and adapters also cuts down on surprise coupling.
 
 # Research impact statement
 
