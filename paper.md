@@ -23,7 +23,7 @@ Sentence boundary detection splits raw text into sentences. Search, translation,
 
 # Statement of need
 
-Downstream NLP pipelines and corpus builders need reliable sentence spans, and existing segmenters make you trade off span fidelity, customization, or maintenance. Mask-and-restore tools complicate offset recovery. Statistical or compiled packages often struggle with domain punctuation, custom abbreviation tables, or low-resource locales unless you retrain them. `yasbd-lib` fits researchers and engineers who want deterministic, auditable segmentation in pure Python with `(i, j)` spans, 39 frozen built-in languages, `external_lang_packs`, and post-processing hooks. Release `v1.1.1` (snapshot `060a18f`, MPL-2.0) is archived as Draft 1.0 on Zenodo with SHA-256 `7e843b3f6f2564abfcfeef30923aca3530a5caf42aa63b46fa50e959f41e83df`.
+Downstream NLP pipelines and corpus builders need reliable sentence spans, and existing segmenters make you trade off span fidelity, customization, or maintenance. Mask-and-restore tools complicate offset recovery. Statistical or compiled packages often struggle with domain punctuation, custom abbreviation tables, or low-resource locales unless you retrain them. `yasbd-lib` fits researchers and engineers who want deterministic, auditable segmentation in pure Python with `(i, j)` spans, 39 frozen built-in languages, `external_lang_packs`, and post-processing hooks. Release `v1.1.1` (snapshot `060a18f`, MPL-2.0) is archived as Draft 1.0 on Zenodo with DOI `https://zenodo.org/records/25672496`.
 
 # State of the field
 
