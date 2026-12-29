@@ -47,30 +47,29 @@ The core is frozen at 39 languages and pushed extra locales to `yasbd-auxlang` a
 
 # Research impact statement
 
-On the v1.1.1 benchmark suite (`060a18f`), `yasbd-lib` gets 99.1% exact match (111/112, 100.0% precision, 99.5% recall, 99.7% F1) on the 112-case English golden set, beating `pysbd` (79.5% exact match, 91.1% F1). GENIA 3.02 (2,000 abstracts, 16,484 gold sentences) tells a slightly more nuanced story: `yasbd-lib` leads boundary F1 at 99.4% (91.7% exact match), while `sentencex` edges it on exact match at 92.3% (99.0% F1). Across ten multilingual and domain suites (French, Japanese, Polish, Spanish, Greek, Haitian Creole, chat logs, emojis, newlines), it keeps quotes, abbreviations, and layout cues intact.
+Research impact: `yasbd-lib` is evaluated alongside seven other sentence boundary detectors in the Zenodo preprint (DOI: `10.5281/zenodo.25672496`), and it powers sentence tokenization in `kreyolib`, a Haitian Creole NLP library under `AyitiDev`, via its custom language-pack extension (https://github.com/AyitiDev/kreyolib/blob/main/src/kreyolib/tokenize/sentence.py). Downstream adoption is documented in `INTEGRATIONS.md`. On the v1.1.1 benchmark suite (`060a18f`), `yasbd-lib` gets 99.1% exact match (111/112, 100.0% precision, 99.5% recall, 99.7% F1) on the 112-case English golden set, beating `pysbd` (79.5% exact match, 91.1% F1). GENIA 3.02 (2,000 abstracts, 16,484 gold sentences) tells a slightly more nuanced story: `yasbd-lib` leads boundary F1 at 99.4% (91.7% exact match), while `sentencex` edges it on exact match at 92.3% (99.0% F1). Across ten multilingual and domain suites (French, Japanese, Polish, Spanish, Greek, Haitian Creole, chat logs, emojis, newlines), it keeps quotes, abbreviations, and layout cues intact.
 
 : Accuracy across the 112-case English golden suite and the 2,000-abstract GENIA 3.02 biomedical benchmark.
 
-+-------------------+--------------------+-----------+--------------------+-----------+
-| Library           | Golden Exact       | Golden F1 | GENIA Exact        | GENIA F1  |
-|                   | Match              |           | Match              |           |
-+:==================+:==================:+:=========:+:==================:+:=========:+
-| yasbd-lib         | **99.1% (111/112)**| **99.7%** | 91.7% (1834/2000)  | **99.4%** |
-+-------------------+--------------------+-----------+--------------------+-----------+
-| pysbd             | 79.5% (89/112)     | 91.1%     | 89.5% (1790/2000)  | 98.8%     |
-+-------------------+--------------------+-----------+--------------------+-----------+
-| sentencex         | 77.7% (87/112)     | 89.0%     | **92.3% (1847/2000)**| 99.0%     |
-+-------------------+--------------------+-----------+--------------------+-----------+
-| blingfire         | 78.6% (88/112)     | 88.0%     | 91.0% (1820/2000)  | 99.3%     |
-+-------------------+--------------------+-----------+--------------------+-----------+
-| nupunkt           | 74.1% (83/112)     | 87.9%     | 87.2% (1744/2000)  | 99.0%     |
-+-------------------+--------------------+-----------+--------------------+-----------+
-| sentsplit         | 64.3% (72/112)     | 85.9%     | 70.7% (1413/2000)  | 96.7%     |
-+-------------------+--------------------+-----------+--------------------+-----------+
-| sentence-splitter | 61.6% (69/112)     | 82.6%     | 88.5% (1770/2000)  | 99.1%     |
-+-------------------+--------------------+-----------+--------------------+-----------+
-| spaCy-sentencizer | 51.8% (58/112)     | 79.7%     | 80.3% (1607/2000)  | 96.8%     |
-+-------------------+--------------------+-----------+--------------------+-----------+
++-------------------+--------------------+-----------+-----------------------+-----------+
+| Library           | Golden Exact Match | Golden F1 | GENIA Exact Match     | GENIA F1  |
++:==================+:==================:+:=========:+:=====================:+:=========:+
+| yasbd-lib         | **99.1% (111/112)**| **99.7%** | 91.7% (1834/2000)     | **99.4%** |
++-------------------+--------------------+-----------+-----------------------+-----------+
+| pysbd             | 79.5% (89/112)     | 91.1%     | 89.5% (1790/2000)     | 98.8%     |
++-------------------+--------------------+-----------+-----------------------+-----------+
+| sentencex         | 77.7% (87/112)     | 89.0%     | **92.3% (1847/2000)** | 99.0%     |
++-------------------+--------------------+-----------+-----------------------+-----------+
+| blingfire         | 78.6% (88/112)     | 88.0%     | 91.0% (1820/2000)     | 99.3%     |
++-------------------+--------------------+-----------+-----------------------+-----------+
+| nupunkt           | 74.1% (83/112)     | 87.9%     | 87.2% (1744/2000)     | 99.0%     |
++-------------------+--------------------+-----------+-----------------------+-----------+
+| sentsplit         | 64.3% (72/112)     | 85.9%     | 70.7% (1413/2000)     | 96.7%     |
++-------------------+--------------------+-----------+-----------------------+-----------+
+| sentence-splitter | 61.6% (69/112)     | 82.6%     | 88.5% (1770/2000)     | 99.1%     |
++-------------------+--------------------+-----------+-----------------------+-----------+
+| spaCy-sentencizer | 51.8% (58/112)     | 79.7%     | 80.3% (1607/2000)     | 96.8%     |
++-------------------+--------------------+-----------+-----------------------+-----------+
 
 Latency on warm runs of *The Adventures of Sherlock Holmes* drops to 1,538.9 ms versus 15,155.3 ms for `pysbd`, though `sentencex`, `blingfire`, and `nupunkt` still win on raw throughput.
 
@@ -96,8 +95,6 @@ Latency on warm runs of *The Adventures of Sherlock Holmes* drops to 1,538.9 ms 
 +-------------------+------------+--------------+---------------+----------------+
 | sentsplit         | 1640.7     | **4000**     | 7819.4        | 15961          |
 +-------------------+------------+--------------+---------------+----------------+
-
-The benchmark suite at https://github.com/speedyk-005/yasbd-lib/tree/060a18f/benchmarks backs up the accuracy and timing tables above. It covers the 112-case English golden set, GENIA 3.02 abstracts, ten multilingual and domain suites, and warm runs on *Alice's Adventures in Wonderland* and *The Adventures of Sherlock Holmes*. Because warm latency depends on hardware and runtime setup, reviewers can re-run the scripts directly against `v1.1.1` rather than relying on a single machine profile.
 
 # AI usage disclosure
 
