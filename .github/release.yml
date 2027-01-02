@@ -18,7 +18,6 @@ changelog:
       labels:
         - refactor
         - performance
-        - python
         - optimization
         
     - title: '🐛 Fixed'
